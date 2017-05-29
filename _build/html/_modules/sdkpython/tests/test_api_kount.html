@@ -1,0 +1,395 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>sdkpython.tests.test_api_kount &#8212; sdkpython 1.0.0 documentation</title>
+    
+    <link rel="stylesheet" href="../../../_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../../../',
+        VERSION:     '1.0.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true,
+        SOURCELINK_SUFFIX: '.txt'
+      };
+    </script>
+    <script type="text/javascript" src="../../../_static/jquery.js"></script>
+    <script type="text/javascript" src="../../../_static/underscore.js"></script>
+    <script type="text/javascript" src="../../../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+   
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  </head>
+  <body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for sdkpython.tests.test_api_kount</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="sd">&quot;&quot;&quot;Test class TestAPIRIS&quot;&quot;&quot;</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="c1"># This file is part of the Kount python sdk project</span>
+<span class="c1"># https://bitbucket.org/panatonkount/sdkpython</span>
+<span class="c1"># Copyright (C) 2017 Kount Inc. All Rights Reserved.</span>
+<span class="kn">import</span> <span class="nn">logging</span>
+<span class="kn">import</span> <span class="nn">unittest</span>
+<span class="kn">import</span> <span class="nn">os</span>
+
+<span class="kn">from</span> <span class="nn">json_test</span> <span class="k">import</span> <span class="n">example_data_products</span>
+<span class="kn">from</span> <span class="nn">local_settings</span> <span class="k">import</span> <span class="n">kount_api_key</span><span class="p">,</span> <span class="n">url_api</span><span class="p">,</span> <span class="n">raise_errors</span>
+<span class="kn">from</span> <span class="nn">settings</span> <span class="k">import</span> <span class="n">resource_folder</span><span class="p">,</span> <span class="n">xml_filename</span>
+<span class="kn">from</span> <span class="nn">client</span> <span class="k">import</span> <span class="n">Client</span>
+<span class="kn">from</span> <span class="nn">util.ris_validation_exception</span> <span class="k">import</span> <span class="n">RisValidationException</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s2">&quot;yordanka.spahieva@sirma.bg&quot;</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s2">&quot;Development&quot;</span>
+
+
+<span class="n">XML_FILE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span>
+                        <span class="n">resource_folder</span><span class="p">,</span> <span class="n">xml_filename</span><span class="p">)</span>
+
+<span class="n">LOGGER</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">&#39;kount&#39;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="dict_compare"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.dict_compare">[docs]</a><span class="k">def</span> <span class="nf">dict_compare</span><span class="p">(</span><span class="n">dict1</span><span class="p">,</span> <span class="n">dict2</span><span class="p">):</span>
+    <span class="s2">&quot;compare 2 dictionaries&quot;</span>
+    <span class="n">dict1_keys</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">dict1</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+    <span class="n">dict2_keys</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">dict2</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+    <span class="n">intersect_keys</span> <span class="o">=</span> <span class="n">dict1_keys</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">dict2_keys</span><span class="p">)</span>
+    <span class="n">added</span> <span class="o">=</span> <span class="n">dict1_keys</span> <span class="o">-</span> <span class="n">dict2_keys</span>
+    <span class="n">removed</span> <span class="o">=</span> <span class="n">dict2_keys</span> <span class="o">-</span> <span class="n">dict1_keys</span>
+    <span class="n">modified</span> <span class="o">=</span> <span class="p">{</span><span class="n">o</span><span class="p">:</span> <span class="p">(</span><span class="n">dict1</span><span class="p">[</span><span class="n">o</span><span class="p">],</span>
+                    <span class="n">dict2</span><span class="p">[</span><span class="n">o</span><span class="p">])</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">intersect_keys</span> <span class="k">if</span> <span class="n">dict1</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">!=</span> <span class="n">dict2</span><span class="p">[</span><span class="n">o</span><span class="p">]}</span>
+    <span class="n">same</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">intersect_keys</span> <span class="k">if</span> <span class="n">dict1</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">==</span> <span class="n">dict2</span><span class="p">[</span><span class="n">o</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">added</span><span class="p">,</span> <span class="n">removed</span><span class="p">,</span> <span class="n">modified</span><span class="p">,</span> <span class="n">same</span></div>
+
+
+<span class="n">CURLED</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;ANID&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;AUTH&#39;</span><span class="p">:</span> <span class="s1">&#39;A&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;AVST&#39;</span><span class="p">:</span> <span class="s1">&#39;M&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;AVSZ&#39;</span><span class="p">:</span> <span class="s1">&#39;M&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;B2A1&#39;</span><span class="p">:</span> <span class="s1">&#39;1234 North B2A1 Tree Lane South&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;B2CC&#39;</span><span class="p">:</span> <span class="s1">&#39;US&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;B2CI&#39;</span><span class="p">:</span> <span class="s1">&#39;Albuquerque&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;B2PC&#39;</span><span class="p">:</span> <span class="s1">&#39;87101&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;B2PN&#39;</span><span class="p">:</span> <span class="s1">&#39;555+867-5309&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;B2ST&#39;</span><span class="p">:</span> <span class="s1">&#39;NM&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;CASH&#39;</span><span class="p">:</span> <span class="s1">&#39;4444&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;CURR&#39;</span><span class="p">:</span> <span class="s1">&#39;USD&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;CVVR&#39;</span><span class="p">:</span> <span class="s1">&#39;M&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;EMAL&#39;</span><span class="p">:</span> <span class="s1">&#39;curly.riscaller15@kountqa.com&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;FRMT&#39;</span><span class="p">:</span> <span class="s1">&#39;JSON&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;IPAD&#39;</span><span class="p">:</span> <span class="s1">&#39;4.127.51.215&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;LAST4&#39;</span><span class="p">:</span> <span class="s1">&#39;2514&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;MACK&#39;</span><span class="p">:</span> <span class="s1">&#39;Y&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;MERC&#39;</span><span class="p">:</span> <span class="s1">&#39;999666&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;MODE&#39;</span><span class="p">:</span> <span class="s1">&#39;Q&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;NAME&#39;</span><span class="p">:</span> <span class="s1">&#39;Goofy Grumpus&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;ORDR&#39;</span><span class="p">:</span> <span class="s1">&#39;088E9F496135&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;PROD_DESC[]&#39;</span><span class="p">:</span> <span class="s1">&#39;3000 CANDLEPOWER PLASMA FLASHLIGHT&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;PROD_ITEM[]&#39;</span><span class="p">:</span> <span class="s1">&#39;SG999999&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;PROD_PRICE[]&#39;</span><span class="p">:</span> <span class="s1">&#39;68990&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;PROD_QUANT[]&#39;</span><span class="p">:</span> <span class="s1">&#39;2&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;PROD_TYPE[]&#39;</span><span class="p">:</span> <span class="s1">&#39;SPORTING_GOODS&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;PTOK&#39;</span><span class="p">:</span> <span class="s1">&#39;0007380568572514&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;PTYP&#39;</span><span class="p">:</span> <span class="s1">&#39;CARD&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2A1&#39;</span><span class="p">:</span> <span class="s1">&#39;567 West S2A1 Court North&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2CC&#39;</span><span class="p">:</span> <span class="s1">&#39;US&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2CI&#39;</span><span class="p">:</span> <span class="s1">&#39;Gnome&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2EM&#39;</span><span class="p">:</span> <span class="s1">&#39;sdkTestShipTo@kountsdktestdomain.com&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2NM&#39;</span><span class="p">:</span> <span class="s1">&#39;SdkTestShipToFirst SdkShipToLast&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2PC&#39;</span><span class="p">:</span> <span class="s1">&#39;99762&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2PN&#39;</span><span class="p">:</span> <span class="s1">&#39;208 777-1212&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S2ST&#39;</span><span class="p">:</span> <span class="s1">&#39;AK&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;SESS&#39;</span><span class="p">:</span> <span class="s1">&#39;088E9F4961354D4F90041988B8D5C66B&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;SITE&#39;</span><span class="p">:</span> <span class="s1">&#39;DEFAULT&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;TOTL&#39;</span><span class="p">:</span> <span class="s1">&#39;123456&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;UNIQ&#39;</span><span class="p">:</span> <span class="s1">&#39;088E9F4961354D4F9004&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;VERS&#39;</span><span class="p">:</span> <span class="s1">&#39;0695&#39;</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="TestAPIRIS"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS">[docs]</a><span class="k">class</span> <span class="nc">TestAPIRIS</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="s2">&quot;implemented curl from https://kopana.atlassian.net/wiki/display/KS/Testing&quot;</span>
+<div class="viewcode-block" id="TestAPIRIS.setUp"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.setUp">[docs]</a>    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;for testing - self.maxDiff = None&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxDiff</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kount_api_key</span> <span class="o">=</span> <span class="n">kount_api_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="n">url_api</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">headers_api</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;X-Kount-Api-Key&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">kount_api_key</span><span class="p">}</span></div>
+
+<div class="viewcode-block" id="TestAPIRIS.test_api_kount"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.test_api_kount">[docs]</a>    <span class="k">def</span> <span class="nf">test_api_kount</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;expected modified &#39;TRAN&#39;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">CURLED</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">(</span>
+            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;VERS&quot;</span><span class="p">:</span> <span class="s2">&quot;0695&quot;</span><span class="p">,</span> <span class="s2">&quot;MODE&quot;</span><span class="p">:</span> <span class="s2">&quot;Q&quot;</span><span class="p">,</span> <span class="s2">&quot;TRAN&quot;</span><span class="p">:</span> <span class="s2">&quot;PTPN0Z04P8Y6&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;MERC&quot;</span><span class="p">:</span> <span class="s2">&quot;999666&quot;</span><span class="p">,</span> <span class="s2">&quot;SESS&quot;</span><span class="p">:</span> <span class="s2">&quot;088E9F4961354D4F90041988B8D5C66B&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;ORDR&quot;</span><span class="p">:</span> <span class="s2">&quot;088E9F496135&quot;</span><span class="p">,</span> <span class="s2">&quot;AUTO&quot;</span><span class="p">:</span> <span class="s2">&quot;R&quot;</span><span class="p">,</span> <span class="s2">&quot;SCOR&quot;</span><span class="p">:</span> <span class="s2">&quot;29&quot;</span><span class="p">,</span> <span class="s2">&quot;GEOX&quot;</span><span class="p">:</span> <span class="s2">&quot;US&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;BRND&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;REGN&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;NETW&quot;</span><span class="p">:</span> <span class="s2">&quot;N&quot;</span><span class="p">,</span> <span class="s2">&quot;KAPT&quot;</span><span class="p">:</span> <span class="s2">&quot;N&quot;</span><span class="p">,</span> <span class="s2">&quot;CARDS&quot;</span><span class="p">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;DEVICES&quot;</span><span class="p">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;EMAILS&quot;</span><span class="p">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;VELO&quot;</span><span class="p">:</span> <span class="s2">&quot;0&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;VMAX&quot;</span><span class="p">:</span> <span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="s2">&quot;SITE&quot;</span><span class="p">:</span> <span class="s2">&quot;DEFAULT&quot;</span><span class="p">,</span> <span class="s2">&quot;DEVICE_LAYERS&quot;</span><span class="p">:</span> <span class="s2">&quot;....&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;FINGERPRINT&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;TIMEZONE&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;LOCALTIME&quot;</span><span class="p">:</span> <span class="s2">&quot; &quot;</span><span class="p">,</span>
+            <span class="s2">&quot;REGION&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;COUNTRY&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;PROXY&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;JAVASCRIPT&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;FLASH&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;COOKIES&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;HTTP_COUNTRY&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;LANGUAGE&quot;</span><span class="p">:</span>  <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;MOBILE_DEVICE&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;MOBILE_TYPE&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;MOBILE_FORWARDER&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;VOICE_DEVICE&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;PC_REMOTE&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;RULES_TRIGGERED&quot;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span>
+            <span class="s2">&quot;RULE_ID_0&quot;</span><span class="p">:</span> <span class="s2">&quot;1024842&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;RULE_DESCRIPTION_0&quot;</span><span class="p">:</span> <span class="s2">&quot;Review if order total &gt; $1000 USD&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;COUNTERS_TRIGGERED&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">&quot;REASON_CODE&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;DDFS&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;DSR&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;UAS&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;BROWSER&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;OS&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;PIP_IPAD&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;PIP_LAT&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;PIP_LON&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;PIP_COUNTRY&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;PIP_REGION&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;PIP_CITY&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;PIP_ORG&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;IP_IPAD&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;IP_LAT&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;IP_LON&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;IP_COUNTRY&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;IP_REGION&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;IP_CITY&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;IP_ORG&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;WARNING_COUNT&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+        <span class="n">added</span><span class="p">,</span> <span class="n">removed</span><span class="p">,</span> <span class="n">modified</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">dict_compare</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">added</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">removed</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;CARDS&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;196&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">),</span>
+                    <span class="c1">#~ &#39;GEOX&#39;: (&#39;CN&#39;, &#39;US&#39;),</span>
+                    <span class="s1">&#39;RULE_ID_0&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;6822&#39;</span><span class="p">,</span> <span class="s1">&#39;1024842&#39;</span><span class="p">),</span>
+                    <span class="c1">#~ &#39;REGN&#39;: (&#39;CN_02&#39;, None),</span>
+                    <span class="s1">&#39;TRAN&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;P04S03M57HSP&#39;</span><span class="p">,</span> <span class="s1">&#39;PTPN0Z04P8Y6&#39;</span><span class="p">),</span>
+                    <span class="s1">&#39;SCOR&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;99&#39;</span><span class="p">,</span> <span class="s1">&#39;29&#39;</span><span class="p">),</span>
+                    <span class="c1">#~ &#39;NETW&#39;: (&#39;A&#39;, &#39;N&#39;),</span>
+                    <span class="s1">&#39;EMAILS&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;20&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">)}</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">modified</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">expected</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="TestAPIRIS.test_api_kount_2_items"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.test_api_kount_2_items">[docs]</a>    <span class="k">def</span> <span class="nf">test_api_kount_2_items</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;expected modified &#39;TRAN&#39;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">example_data_products</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;BROWSER&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;IP_LON&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;DEVICES&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;SITE&#39;</span><span class="p">:</span> <span class="s1">&#39;DEFAULT&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;VERS&#39;</span><span class="p">:</span> <span class="s1">&#39;0695&#39;</span><span class="p">,</span> <span class="s1">&#39;SESS&#39;</span><span class="p">:</span> <span class="s1">&#39;F8E874A38B7B4B6DBB71492A584A969D&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;JAVASCRIPT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;LOCALTIME&#39;</span><span class="p">:</span> <span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="s1">&#39;REGN&#39;</span><span class="p">:</span> <span class="s1">&#39;CA_NS&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;DDFS&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;FLASH&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;FINGERPRINT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;MERC&#39;</span><span class="p">:</span> <span class="s1">&#39;999666&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;REGION&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;BRND&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;TIMEZONE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;PIP_COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;MOBILE_DEVICE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;PIP_LAT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;EMAILS&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;IP_LAT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;IP_CITY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;ORDR&#39;</span><span class="p">:</span> <span class="s1">&#39;F8E874A38B7B&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;COOKIES&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;AUTO&#39;</span><span class="p">:</span> <span class="s1">&#39;R&#39;</span><span class="p">,</span> <span class="s1">&#39;MOBILE_TYPE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_REGION&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;COUNTERS_TRIGGERED&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;PIP_REGION&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;PROXY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_ORG&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;WARNING_COUNT&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;NETW&#39;</span><span class="p">:</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_ORG&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PC_REMOTE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;REASON_CODE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;PIP_CITY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;VOICE_DEVICE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;UAS&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;KAPT&#39;</span><span class="p">:</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span> <span class="s1">&#39;MODE&#39;</span><span class="p">:</span> <span class="s1">&#39;Q&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;MOBILE_FORWARDER&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;DSR&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;HTTP_COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;SCOR&#39;</span><span class="p">:</span> <span class="s1">&#39;34&#39;</span><span class="p">,</span> <span class="s1">&#39;LANGUAGE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;PIP_LON&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;GEOX&#39;</span><span class="p">:</span> <span class="s1">&#39;CA&#39;</span><span class="p">,</span> <span class="s1">&#39;RULES_TRIGGERED&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;OS&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;CARDS&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;DEVICE_LAYERS&#39;</span><span class="p">:</span> <span class="s1">&#39;....&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;IP_IPAD&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;RULE_DESCRIPTION_0&#39;</span><span class="p">:</span> <span class="s1">&#39;Review if order total &gt; $1000 USD&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_IPAD&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">(</span>
+            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="k">del</span> <span class="p">(</span><span class="n">actual</span><span class="p">[</span><span class="s1">&#39;TRAN&#39;</span><span class="p">],</span> <span class="n">actual</span><span class="p">[</span><span class="s1">&#39;RULE_ID_0&#39;</span><span class="p">],</span>
+             <span class="n">actual</span><span class="p">[</span><span class="s1">&#39;VELO&#39;</span><span class="p">],</span> <span class="n">actual</span><span class="p">[</span><span class="s1">&#39;VMAX&#39;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestAPIRIS.test_last_2_items_bad_email"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.test_last_2_items_bad_email">[docs]</a>    <span class="k">def</span> <span class="nf">test_last_2_items_bad_email</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;last_2_items_bad_email&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">example_data_products</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="n">CURLED</span><span class="p">[</span><span class="s1">&#39;EMAL&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;@&#39;</span><span class="p">,</span> <span class="s2">&quot;%40&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;EMAL&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bad</span>
+        <span class="k">if</span> <span class="n">raise_errors</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span>
+                <span class="n">RisValidationException</span><span class="p">,</span>
+                <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">&#39;ERROR_0&#39;</span><span class="p">:</span>
+                <span class="s2">&quot;321 BAD_EMAL Cause: [[</span><span class="si">%s</span><span class="s2"> is an invalid email address],&quot;</span>
+                <span class="s2">&quot; Field: [EMAL], Value: [</span><span class="si">%s</span><span class="s2">]&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">bad</span><span class="p">,</span> <span class="n">bad</span><span class="p">),</span>
+                <span class="s1">&#39;ERRO&#39;</span><span class="p">:</span> <span class="mi">321</span><span class="p">,</span> <span class="s1">&#39;ERROR_COUNT&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s1">&#39;WARNING_COUNT&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;MODE&#39;</span><span class="p">:</span> <span class="s1">&#39;E&#39;</span><span class="p">}</span>
+            <span class="n">actual</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">(</span>
+                <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestAPIRIS.test_2_items_bad_s2em"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.test_2_items_bad_s2em">[docs]</a>    <span class="k">def</span> <span class="nf">test_2_items_bad_s2em</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;bad S2EM&quot;</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="n">example_data_products</span><span class="p">[</span><span class="s2">&quot;S2EM&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;@&#39;</span><span class="p">,</span> <span class="s2">&quot;%40&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">example_data_products</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;S2EM&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bad</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;AUTO&#39;</span><span class="p">:</span> <span class="s1">&#39;R&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;BRND&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;BROWSER&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;CARDS&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;COOKIES&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;COUNTERS_TRIGGERED&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">&#39;COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;DDFS&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;DEVICES&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;DEVICE_LAYERS&#39;</span><span class="p">:</span> <span class="s1">&#39;....&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;DSR&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;EMAILS&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;FINGERPRINT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;FLASH&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;GEOX&#39;</span><span class="p">:</span> <span class="s1">&#39;CA&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;HTTP_COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_CITY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_IPAD&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_LAT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_LON&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_ORG&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;IP_REGION&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;JAVASCRIPT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;KAPT&#39;</span><span class="p">:</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;LANGUAGE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;LOCALTIME&#39;</span><span class="p">:</span> <span class="s1">&#39; &#39;</span><span class="p">,</span>
+            <span class="s1">&#39;MERC&#39;</span><span class="p">:</span> <span class="s1">&#39;999666&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;MOBILE_DEVICE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;MOBILE_FORWARDER&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;MOBILE_TYPE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;MODE&#39;</span><span class="p">:</span> <span class="s1">&#39;Q&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;NETW&#39;</span><span class="p">:</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;ORDR&#39;</span><span class="p">:</span> <span class="s1">&#39;F8E874A38B7B&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;OS&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PC_REMOTE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_CITY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_COUNTRY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_IPAD&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_LAT&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_LON&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_ORG&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PIP_REGION&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;PROXY&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;REASON_CODE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;REGION&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;REGN&#39;</span><span class="p">:</span> <span class="s1">&#39;CA_NS&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;RULES_TRIGGERED&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s1">&#39;RULE_DESCRIPTION_0&#39;</span><span class="p">:</span> <span class="s1">&#39;Review if order total &gt; $1000 USD&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;SCOR&#39;</span><span class="p">:</span> <span class="s1">&#39;34&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;SESS&#39;</span><span class="p">:</span> <span class="s1">&#39;F8E874A38B7B4B6DBB71492A584A969D&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;SITE&#39;</span><span class="p">:</span> <span class="s1">&#39;DEFAULT&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;TIMEZONE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;UAS&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;VERS&#39;</span><span class="p">:</span> <span class="s1">&#39;0695&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;VOICE_DEVICE&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">&#39;WARNING_COUNT&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">raise_errors</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span>
+                <span class="n">RisValidationException</span><span class="p">,</span>
+                <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">actual</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">(</span>
+                <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+            <span class="k">del</span> <span class="p">(</span><span class="n">actual</span><span class="p">[</span><span class="s1">&#39;TRAN&#39;</span><span class="p">],</span> <span class="n">actual</span><span class="p">[</span><span class="s1">&#39;RULE_ID_0&#39;</span><span class="p">],</span>
+                 <span class="n">actual</span><span class="p">[</span><span class="s1">&#39;VELO&#39;</span><span class="p">],</span> <span class="n">actual</span><span class="p">[</span><span class="s1">&#39;VMAX&#39;</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestAPIRIS.test_two_items_none_email"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.test_two_items_none_email">[docs]</a>    <span class="k">def</span> <span class="nf">test_two_items_none_email</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;email = None&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">example_data_products</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;EMAL&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;ERRO&#39;</span><span class="p">:</span> <span class="mi">221</span><span class="p">,</span> <span class="s1">&#39;ERROR_COUNT&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s1">&#39;MODE&#39;</span><span class="p">:</span> <span class="s1">&#39;E&#39;</span><span class="p">,</span> <span class="s1">&#39;WARNING_COUNT&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">&#39;ERROR_0&#39;</span><span class="p">:</span> <span class="s2">&quot;221 MISSING_EMAL Cause: &quot;</span>
+                       <span class="s2">&quot;[Non-empty value was required in this case], &quot;</span>
+                       <span class="s2">&quot;Field: [EMAL], Value: []&quot;</span><span class="p">}</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">(</span>
+            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestAPIRIS.test_two_items_missing_email"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.test_two_items_missing_email">[docs]</a>    <span class="k">def</span> <span class="nf">test_two_items_missing_email</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;missing email&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">example_data_products</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;EMAL&quot;</span><span class="p">]</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;ERRO&#39;</span><span class="p">:</span> <span class="mi">221</span><span class="p">,</span> <span class="s1">&#39;ERROR_COUNT&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s1">&#39;MODE&#39;</span><span class="p">:</span> <span class="s1">&#39;E&#39;</span><span class="p">,</span> <span class="s1">&#39;WARNING_COUNT&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">&#39;ERROR_0&#39;</span><span class="p">:</span> <span class="s2">&quot;221 MISSING_EMAL Cause: &quot;</span>
+                       <span class="s2">&quot;[Non-empty value was required in this case], &quot;</span>
+                       <span class="s2">&quot;Field: [EMAL], Value: []&quot;</span><span class="p">,}</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">(</span>
+            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestAPIRIS.test_api_kount_empty_data"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_api_kount.TestAPIRIS.test_api_kount_empty_data">[docs]</a>    <span class="nd">@unittest</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="s1">&#39;KS-92&#39;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">test_api_kount_empty_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;empty data&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;FRMT&#39;</span><span class="p">:</span> <span class="s1">&#39;JSON&#39;</span><span class="p">}</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;MODE&quot;</span><span class="p">:</span> <span class="s2">&quot;E&quot;</span><span class="p">,</span> <span class="s2">&quot;ERRO&quot;</span><span class="p">:</span> <span class="s2">&quot;201&quot;</span><span class="p">}</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_api</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">kount_api_key</span><span class="p">)</span><span class="o">.</span><span class="n">process</span><span class="p">(</span>
+            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span></div></div>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../../index.html">Documentation overview</a><ul>
+  <li><a href="../../index.html">Module code</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <form class="search" action="../../../search.html" method="get">
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2017, Yordanka Spahieva.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 1.6.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.10</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

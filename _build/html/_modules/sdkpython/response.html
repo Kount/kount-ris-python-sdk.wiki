@@ -1,0 +1,331 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>sdkpython.response &#8212; sdkpython 1.0.0 documentation</title>
+    
+    <link rel="stylesheet" href="../../_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../../',
+        VERSION:     '1.0.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true,
+        SOURCELINK_SUFFIX: '.txt'
+      };
+    </script>
+    <script type="text/javascript" src="../../_static/jquery.js"></script>
+    <script type="text/javascript" src="../../_static/underscore.js"></script>
+    <script type="text/javascript" src="../../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  </head>
+  <body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for sdkpython.response</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="c1"># This file is part of the Kount python sdk project (https://bitbucket.org/panatonkount/sdkpython)</span>
+<span class="c1"># Copyright (C) 2017 Kount Inc. All Rights Reserved.</span>
+
+<span class="kn">import</span> <span class="nn">logging</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s2">&quot;yordanka.spahieva@sirma.bg&quot;</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s2">&quot;Development&quot;</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">&#39;kount.request&#39;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="KcEvent"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.KcEvent">[docs]</a><span class="k">class</span> <span class="nc">KcEvent</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;A class that represents a Kount Central event.:</span>
+<span class="sd">    The event object contains three fields: decision, expression, and code.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">decision</span><span class="p">,</span> <span class="n">expression</span><span class="p">,</span> <span class="n">code</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Constructor for an event object.</span>
+<span class="sd">        Args:</span>
+<span class="sd">        event_decision - The decision for the event</span>
+<span class="sd">        event_expression - The expression for the event</span>
+<span class="sd">        event_code - The event code</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">event_decision</span> <span class="o">=</span> <span class="n">decision</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">event_expression</span> <span class="o">=</span> <span class="n">expression</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">event_code</span> <span class="o">=</span> <span class="n">code</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;KcEvent - event_decision = </span><span class="si">%s</span><span class="s2">, &quot;</span>
+                     <span class="s2">&quot;event_expression = </span><span class="si">%s</span><span class="s2">, event_code= </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span>
+                     <span class="n">decision</span><span class="p">,</span> <span class="n">expression</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Response"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response">[docs]</a><span class="k">class</span> <span class="nc">Response</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;RIS response data class.&quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Constructor for a response object that accepts a map of response data</span>
+<span class="sd">        Arg - params - Response parameters:</span>
+
+<span class="sd">        &quot;VERS&quot; -  Get the version number.</span>
+<span class="sd">        &quot;MODE&quot;</span>
+<span class="sd">        &quot;MERC&quot; - merchant id</span>
+<span class="sd">        &quot;SESS&quot; - session id.</span>
+<span class="sd">        &quot;TRAN&quot; - Get the transaction id.</span>
+<span class="sd">        &quot;ORDR&quot; -Get the merchant order number.</span>
+<span class="sd">        &quot;ERRO&quot; - Get a possible error code.</span>
+<span class="sd">        &quot;AUTO&quot; - Get the RIS auto response (A/R/D).</span>
+<span class="sd">        &quot;REASON_CODE&quot; - Get the RIS reason for the response.</span>
+<span class="sd">        &quot;SCOR&quot; - Get the Kount score.</span>
+<span class="sd">        &quot;GEOX&quot; - Get the geox.</span>
+<span class="sd">        &quot;BRND&quot; - Get the credit card brand.</span>
+<span class="sd">        &quot;VELO&quot; - Get the 6 hour velocity.</span>
+<span class="sd">        &quot;VMAX&quot; - Get the 6 week velocity.</span>
+<span class="sd">        &quot;NETW&quot; - Get the network type.</span>
+<span class="sd">        &quot;KYCF&quot; - Get the know your customer flag.</span>
+<span class="sd">        &quot;REGN&quot; - Get the region the remote device is located in.</span>
+<span class="sd">        &quot;KAPT&quot; - Get the Kaptcha flag: enabled upon request and for</span>
+<span class="sd">                 when RIS has no</span>
+<span class="sd">        &quot;SITE&quot; - Get the site ID.</span>
+<span class="sd">        &quot;PROXY&quot; - Get a string representing whether the remote device is</span>
+<span class="sd">            using a proxy. return &quot;Y&quot; or &quot;N&quot;</span>
+<span class="sd">        &quot;EMAILS&quot; - Get the number of transactions associated with the email.</span>
+<span class="sd">        &quot;HTTP_COUNTRY&quot; - Get the two character country code setting in</span>
+<span class="sd">                         the remote device&#39;s</span>
+<span class="sd">        &quot;TIMEZONE&quot;- Get a string representing the time zone of the customer</span>
+<span class="sd">                    as a 3 digit</span>
+<span class="sd">        &quot;CARDS&quot; - Get the number of transactions associated with the credit card</span>
+<span class="sd">        &quot;PC_REMOTE&quot; - Get a string representing whether the end device is a</span>
+<span class="sd">            remotely controlled, return &quot;Y&quot; or &quot;N&quot;</span>
+<span class="sd">        &quot;DEVICES&quot; - Get the number of transactions associated with the</span>
+<span class="sd">            particular device.</span>
+<span class="sd">        &quot;DEVICE_LAYERS&quot; - Get a string representing the five layers</span>
+<span class="sd">            (OS, SSL, HTTP, Flash, JavaScript) of the remote device.</span>
+<span class="sd">        &quot;MOBILE_FORWARDER&quot; - Get the mobile device&#39;s wireless appl. protocol.</span>
+<span class="sd">        &quot;VOICE_DEVICE&quot; - Get a string representing whether or not the remote</span>
+<span class="sd">            device is voice controlled. return &quot;Y&quot; or &quot;N&quot;</span>
+<span class="sd">            &quot;LOCALTIME&quot; - Get local time of the remote device in the YYYY-MM-DD.</span>
+<span class="sd">        &quot;MOBILE_TYPE&quot; - Get the mobile device type.</span>
+<span class="sd">        &quot;FINGERPRINT&quot; - Get the device finger print.</span>
+<span class="sd">        &quot;FLASH&quot; - Get a string representing whether or not the remote device</span>
+<span class="sd">            allows flash. return &quot;Y&quot; or &quot;N&quot;</span>
+<span class="sd">        &quot;LANGUAGE&quot; - Get the language setting on the remote device.</span>
+<span class="sd">        &quot;COUNTRY&quot; - Get the remote device&#39;s country of origin as a 2 characters</span>
+<span class="sd">        &quot;JAVASCRIPT&quot; - Get a string representing whether the remote device</span>
+<span class="sd">            allows JavaScript. return &quot;Y&quot; or &quot;N&quot;</span>
+<span class="sd">        &quot;COOKIES&quot; - Get a string representing whether the remote device allows</span>
+<span class="sd">            cookies. return &quot;Y&quot; or &quot;N&quot;</span>
+<span class="sd">        &quot;MOBILE_DEVICE&quot; - Get a string representing whether the remote device</span>
+<span class="sd">            is a mobile device. return &quot;Y&quot; or &quot;N&quot;</span>
+<span class="sd">        &quot;PIP_IPAD&quot; - Get pierced IP address.</span>
+<span class="sd">        &quot;PIP_LAT&quot; - Get latitude of pierced IP address.</span>
+<span class="sd">        &quot;PIP_LON&quot; - Get longitude of pierced IP address.</span>
+<span class="sd">        &quot;PIP_COUNTRY&quot; - Get country of pierced IP address.</span>
+<span class="sd">        &quot;PIP_REGION&quot; - Get region of pierced IP address.</span>
+<span class="sd">        &quot;PIP_CITY&quot; - Get city of pierced IP address.</span>
+<span class="sd">        &quot;PIP_ORG&quot; - Get organization of pierced IP address.</span>
+<span class="sd">        &quot;IP_IPAD&quot; - Get proxy IP address.</span>
+<span class="sd">        &quot;IP_LAT&quot; - Get latitude of proxy IP address.</span>
+<span class="sd">        &quot;IP_LON&quot; - Get longitude of proxy IP address.</span>
+<span class="sd">        &quot;IP_COUNTRY&quot; - Get country of proxy IP address.</span>
+<span class="sd">        &quot;IP_REGION&quot; - Get region of proxy IP address.</span>
+<span class="sd">        &quot;IP_CITY&quot; - Get city of proxy IP address.</span>
+<span class="sd">        &quot;IP_ORG&quot; - Get organization of proxy IP address.</span>
+<span class="sd">        &quot;DDFS&quot; - Get date device first seen.</span>
+<span class="sd">        &quot;UAS&quot; - Get user agent string.</span>
+<span class="sd">        &quot;DSR&quot; - Get device screen resolution.</span>
+<span class="sd">        &quot;OS&quot; - Get operating system (derived from user agent string).</span>
+<span class="sd">        &quot;BROWSER&quot; - Get browser (derived from user agent string).</span>
+<span class="sd">        &quot;KC_CUSTOMER_ID&quot; - Get the Kount Central Customer ID.</span>
+<span class="sd">        &quot;KC_DECISION&quot; - Get the Kount Central Decision.</span>
+<span class="sd">        &quot;KC_WARNING_COUNT&quot; - Get the number of KC warnings associated with</span>
+<span class="sd">                             the response.</span>
+<span class="sd">        &quot;KC_ERROR_COUNT&quot; - Get the number of KC errors associated</span>
+<span class="sd">                            with the response.</span>
+<span class="sd">        &quot;KC_TRIGGERED_COUNT&quot; - Get the number of KC events associated</span>
+<span class="sd">                                with the response.</span>
+<span class="sd">        &quot;COUNTERS_TRIGGERED&quot; - Get the number of rules counters triggered</span>
+<span class="sd">                                in the response.</span>
+<span class="sd">        &quot;MASTERCARD&quot; - Get MasterCard Fraud Score associated</span>
+<span class="sd">                        with the RIS transaction.</span>
+<span class="sd">            Please contact your Kount representative to enable support for this</span>
+<span class="sd">            feature in your merchant account.</span>
+<span class="sd">        &quot;RULES_TRIGGERED&quot; - A RIS response will always contain the field</span>
+<span class="sd">                            RULES_TRIGGERED which will be set to zero</span>
+<span class="sd">                            if there are no rules triggered.</span>
+<span class="sd">        &quot;WARNING_COUNT&quot; - Get the number of warnings associated</span>
+<span class="sd">                            with the response.</span>
+<span class="sd">        &quot;ERROR_COUNT&quot; - Get the number of errors associated with the response.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span> <span class="o">=</span> <span class="n">params</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS response init = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Response.get_kc_warnings"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_kc_warnings">[docs]</a>    <span class="k">def</span> <span class="nf">get_kc_warnings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;Get an List of the KC warnings returned by this Response.&quot;</span>
+        <span class="n">warnings</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">warning_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;WARNING_COUNT&quot;</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">warning_count</span><span class="p">):</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;WARNING_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS get_kc_warnings = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">warnings</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">warnings</span></div>
+
+<div class="viewcode-block" id="Response.get_kc_errors"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_kc_errors">[docs]</a>    <span class="k">def</span> <span class="nf">get_kc_errors</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;get kc errors&quot;</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">error_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;KC_ERROR_COUNT&quot;</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">error_count</span><span class="p">):</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;KC_ERROR_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS get_kc_errors = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">errors</span></div>
+
+<div class="viewcode-block" id="Response.get_kc_events_count"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_kc_events_count">[docs]</a>    <span class="k">def</span> <span class="nf">get_kc_events_count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;get_kc_events_count&quot;</span>
+        <span class="n">event_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;KC_TRIGGERED_COUNT&quot;</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS get_kc_event_count = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">event_count</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">event_count</span></div>
+
+<div class="viewcode-block" id="Response.get_kc_events"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_kc_events">[docs]</a>    <span class="k">def</span> <span class="nf">get_kc_events</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get an ArrayList of the KC events returned by this Response.&quot;&quot;&quot;</span>
+        <span class="n">events</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">event_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;KC_TRIGGERED_COUNT&quot;</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">event_count</span><span class="p">):</span>
+            <span class="n">events</span><span class="p">[</span><span class="s2">&quot;KC_EVENT_</span><span class="si">%s</span><span class="s2">_DECISION&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span> <span class="o">=</span> \
+                <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;KC_EVENT_</span><span class="si">%s</span><span class="s2">_DECISION&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+            <span class="n">events</span><span class="p">[</span><span class="s2">&quot;KC_EVENT_</span><span class="si">%s</span><span class="s2">_EXPRESSION&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span> <span class="o">=</span> \
+                <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;KC_EVENT_</span><span class="si">%s</span><span class="s2">_EXPRESSION&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+            <span class="n">events</span><span class="p">[</span><span class="s2">&quot;KC_EVENT_</span><span class="si">%s</span><span class="s2">_CODE&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span> <span class="o">=</span>\
+                <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;KC_EVENT_</span><span class="si">%s</span><span class="s2">_CODE&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS get_kc_events = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">events</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">events</span></div>
+
+<div class="viewcode-block" id="Response.get_rules_triggered"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_rules_triggered">[docs]</a>    <span class="k">def</span> <span class="nf">get_rules_triggered</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get a Map of the rules triggered by this Response.&quot;&quot;&quot;</span>
+        <span class="n">rules</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">rules_triggered_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;RULES_TRIGGERED&quot;</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rules_triggered_count</span><span class="p">):</span>
+            <span class="n">rule_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;RULE_ID_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">]</span>
+            <span class="n">rules</span><span class="p">[</span><span class="n">rule_id</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;RULE_DESCRIPTION_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">]</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS get_rules_triggered = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">rules</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">rules</span></div>
+
+<div class="viewcode-block" id="Response.get_warnings"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_warnings">[docs]</a>    <span class="k">def</span> <span class="nf">get_warnings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;get_warnings&quot;</span>
+        <span class="n">warnings</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">warning_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;WARNING_COUNT&quot;</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">warning_count</span><span class="p">):</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;WARNING_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS get_warnings = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">warnings</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">warnings</span></div>
+
+<div class="viewcode-block" id="Response.get_errors"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_errors">[docs]</a>    <span class="k">def</span> <span class="nf">get_errors</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get an ArrayList of errors associated with the response.&quot;&quot;&quot;</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">error_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;ERROR_COUNT&quot;</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">error_count</span><span class="p">):</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;ERROR_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">])</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;RIS get_errors= </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">errors</span></div>
+
+<div class="viewcode-block" id="Response.get_lexis_nexis_cbd_attributes"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_lexis_nexis_cbd_attributes">[docs]</a>    <span class="k">def</span> <span class="nf">get_lexis_nexis_cbd_attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get LexisNexis Chargeback Defender attribute data</span>
+<span class="sd">        associated with the RIS</span>
+<span class="sd">        transaction. Please contact your Kount representative to enable support</span>
+<span class="sd">        for this feature in your merchant account.</span>
+<span class="sd">        return Map of attributes where the keys are the attribute names and the</span>
+<span class="sd">        values are the attribute values.&quot;&quot;&quot;</span>
+        <span class="n">cbd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_prefixed_response_data_map</span><span class="p">(</span><span class="s2">&quot;CBD_&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;get_lexis_nexis_cbd_attributes = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">cbd</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cbd</span></div>
+
+<div class="viewcode-block" id="Response.get_lexis_nexis_instant_id_attributes"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_lexis_nexis_instant_id_attributes">[docs]</a>    <span class="k">def</span> <span class="nf">get_lexis_nexis_instant_id_attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get LexisNexis Instant ID attributes associated with the</span>
+<span class="sd">        RIS transaction.</span>
+<span class="sd">        Please contact your Kount representative to enable support for this</span>
+<span class="sd">        feature in your merchant account.</span>
+<span class="sd">        return Map of attributes where the keys are the attribute names and the</span>
+<span class="sd">        values are the attribute values.&quot;&quot;&quot;</span>
+        <span class="n">instand_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_prefixed_response_data_map</span><span class="p">(</span><span class="s2">&quot;INSTANTID_&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;get_lexis_nexis_instand_id_attributes = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">instand_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">instand_id</span></div>
+
+<div class="viewcode-block" id="Response.get_prefixed_response_data_map"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_prefixed_response_data_map">[docs]</a>    <span class="k">def</span> <span class="nf">get_prefixed_response_data_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prefix</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get a map of the response data where the keys are the RIS response</span>
+<span class="sd">        keys that begin with a specified prefix.</span>
+<span class="sd">        Arg: prefix - Key prefix.</span>
+<span class="sd">        return dict of key-value pairs for a specified RIS key prefix.&quot;&quot;&quot;</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span>
+                <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">)}</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;get_prefixed_response_data_map = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span></div>
+
+<div class="viewcode-block" id="Response.get_counters_triggered"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.response.Response.get_counters_triggered">[docs]</a>    <span class="k">def</span> <span class="nf">get_counters_triggered</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get a map of the rules counters triggered in the response.</span>
+<span class="sd">        return dict Key: counter name, Value: counter value.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">counters</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">num_counters</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;COUNTERS_TRIGGERED&quot;</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_counters</span><span class="p">):</span>
+            <span class="n">counters</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;COUNTER_NAME_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">]]</span> <span class="o">=</span>\
+                     <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;COUNTER_VALUE_</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">i</span><span class="p">]</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;get_counters_triggered = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">counters</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">counters</span></div></div>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Module code</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <form class="search" action="../../search.html" method="get">
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2017, Yordanka Spahieva.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 1.6.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.10</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

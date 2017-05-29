@@ -1,0 +1,305 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>sdkpython.enumtest &#8212; sdkpython 1.0.0 documentation</title>
+    
+    <link rel="stylesheet" href="../../_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../../',
+        VERSION:     '1.0.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true,
+        SOURCELINK_SUFFIX: '.txt'
+      };
+    </script>
+    <script type="text/javascript" src="../../_static/jquery.js"></script>
+    <script type="text/javascript" src="../../_static/underscore.js"></script>
+    <script type="text/javascript" src="../../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  </head>
+  <body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for sdkpython.enumtest</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="c1"># This file is part of the Kount python sdk project (https://bitbucket.org/panatonkount/sdkpython)</span>
+<span class="c1"># Copyright (C) 2017 Kount Inc. All Rights Reserved.</span>
+
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s2">&quot;yordanka.spahieva@sirma.bg&quot;</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s2">&quot;Development&quot;</span>
+
+
+<span class="kn">from</span> <span class="nn">datetime</span> <span class="k">import</span> <span class="n">datetime</span>
+<span class="kn">import</span> <span class="nn">ipaddress</span>
+<span class="kn">import</span> <span class="nn">time</span>
+<span class="kn">from</span> <span class="nn">request</span> <span class="k">import</span> <span class="n">Request</span>
+<span class="kn">from</span> <span class="nn">util.cartitem</span> <span class="k">import</span> <span class="n">CartItem</span>
+<span class="kn">from</span> <span class="nn">util.address</span> <span class="k">import</span> <span class="n">Address</span>
+<span class="c1">#~ from request import ASTAT, BCRSTAT, MERCHANTACKNOWLEDGMENT, REFUNDCBSTAT</span>
+<span class="kn">from</span> <span class="nn">request</span> <span class="k">import</span> <span class="n">CURRENCYTYPE</span><span class="p">,</span> <span class="n">INQUIRYMODE</span><span class="p">,</span> <span class="n">GENDER</span><span class="p">,</span> <span class="n">ADDRESS</span><span class="p">,</span> <span class="n">SHIPPINGTYPESTAT</span>
+
+
+<div class="viewcode-block" id="Inquiry"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry">[docs]</a><span class="k">class</span> <span class="nc">Inquiry</span><span class="p">(</span><span class="n">Request</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;RIS initial inquiry class.</span>
+<span class="sd">        Contains specific methods for setting various inquiry properties </span>
+<span class="sd">        Class constructor. Sets the RIS mode to &quot;Inquiry&quot; (&quot;Q&quot;), sets currency to</span>
+<span class="sd">        &quot;USD&quot;, and sets the Python SDK identifier. The mode and currency can be</span>
+<span class="sd">        adjusted by called INQUIRYMODE and CURRENCYTYPE methods respectively.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+    <span class="c1">#~ def __init__(self):</span>
+<div class="viewcode-block" id="Inquiry.version"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.version">[docs]</a>    <span class="k">def</span> <span class="nf">version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;SDK_VERSION&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Sdk-Ris-Python-</span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span><span class="n">value</span></div>
+
+<div class="viewcode-block" id="Inquiry.inquiry"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.inquiry">[docs]</a>    <span class="k">def</span> <span class="nf">inquiry</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inquiry_mode</span> <span class="o">=</span> <span class="n">INQUIRYMODE</span><span class="o">.</span><span class="n">DEFAULT</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">currency_type</span> <span class="o">=</span> <span class="n">CURRENCYTYPE</span><span class="o">.</span><span class="n">USD</span></div>
+
+<div class="viewcode-block" id="Inquiry.cash"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.cash">[docs]</a>    <span class="k">def</span> <span class="nf">cash</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cash</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set cash amount of any feasible goods.</span>
+<span class="sd">            Arg: cash - int, cash amount of any feasible goods&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cash</span> <span class="o">=</span> <span class="n">cash</span></div>
+
+<div class="viewcode-block" id="Inquiry.date_of_birth"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.date_of_birth">[docs]</a>    <span class="k">def</span> <span class="nf">date_of_birth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dob</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">today</span><span class="p">()):</span>
+        <span class="sd">&quot;&quot;&quot;Set the date of birth in the format YYYY-MM-DD.</span>
+<span class="sd">         Arg: dob - Date of birth</span>
+<span class="sd">         &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;DOB&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dob</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="Inquiry.gender_user"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.gender_user">[docs]</a>    <span class="k">def</span> <span class="nf">gender_user</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gender</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the gender. Either M(ale) of F(emale).</span>
+<span class="sd">            Acceptable values: GENDER</span>
+<span class="sd">            Arg: - gender&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">gender</span> <span class="ow">in</span> <span class="n">GENDER</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;GENDER&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gender</span><span class="o">.</span><span class="n">value</span></div>
+
+<div class="viewcode-block" id="Inquiry.user_defined_field"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.user_defined_field">[docs]</a>    <span class="k">def</span> <span class="nf">user_defined_field</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set a user defined field.</span>
+<span class="sd">            Arg: label - The name of the user defined field</span>
+<span class="sd">            Arg: value - The value of the user defined field</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;UDF[</span><span class="si">%s</span><span class="s2">]&quot;</span><span class="o">%</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></div>
+
+<div class="viewcode-block" id="Inquiry.request_mode"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.request_mode">[docs]</a>    <span class="k">def</span> <span class="nf">request_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the request mode.</span>
+<span class="sd">            Acceptable values are: INQUIRYMODE</span>
+<span class="sd">            Arg: mode - Mode of the request</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">INQUIRYMODE</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;MODE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">mode</span><span class="o">.</span><span class="n">value</span></div>
+
+<div class="viewcode-block" id="Inquiry.currency_set"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.currency_set">[docs]</a>    <span class="k">def</span> <span class="nf">currency_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">currency</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the three character ISO-4217 currency code.</span>
+<span class="sd">            Arg: currency - Type of currency, CURRENCYTYPE</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">currency</span> <span class="ow">in</span> <span class="n">CURRENCYTYPE</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;CURR&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">currency</span><span class="o">.</span><span class="n">value</span></div>
+
+<div class="viewcode-block" id="Inquiry.total_set"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.total_set">[docs]</a>    <span class="k">def</span> <span class="nf">total_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the total amount in lowest possible denomination of currency.</span>
+<span class="sd">            Arg: total - Transaction amount in lowest possible denomination of given currency</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;TOTL&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">total</span></div>
+
+<div class="viewcode-block" id="Inquiry.email_client"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.email_client">[docs]</a>    <span class="k">def</span> <span class="nf">email_client</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">email_add</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the email address of the client.</span>
+<span class="sd">            Arg: email - Email address of the client</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;EMAL&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">email_add</span></div>
+
+<div class="viewcode-block" id="Inquiry.customer_name"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.customer_name">[docs]</a>    <span class="k">def</span> <span class="nf">customer_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c_name</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;the name of the client or company.</span>
+<span class="sd">            Arg: c_name - Name of the client or company</span>
+<span class="sd">         &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;NAME&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">c_name</span></div>
+
+    <span class="k">def</span> <span class="nf">_address</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">adr_type</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the address.</span>
+<span class="sd">            Arg: address - The billing or shipping address; type Address</span>
+<span class="sd">            adr_type - billing or shipping, values in [&#39;B&#39;, &#39;S&#39;]</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Address</span><span class="p">,</span> <span class="n">address</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">adr_type</span><span class="o">+</span><span class="s2">&quot;2A1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">address1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">2A2&quot;</span><span class="o">%</span><span class="n">adr_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">address2</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">2CI&quot;</span><span class="o">%</span><span class="n">adr_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">city</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">2ST&quot;</span><span class="o">%</span><span class="n">adr_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">2PC&quot;</span><span class="o">%</span><span class="n">adr_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">postal_code</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">2CC&quot;</span><span class="o">%</span><span class="n">adr_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">country</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">PREMISE&quot;</span><span class="o">%</span><span class="n">adr_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">premise</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">STREET&quot;</span><span class="o">%</span><span class="n">adr_type</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span><span class="o">.</span><span class="n">street</span>
+
+<div class="viewcode-block" id="Inquiry.billing_address"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.billing_address">[docs]</a>    <span class="k">def</span> <span class="nf">billing_address</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the billing address.</span>
+<span class="sd">            Arg: address - The billing address, type Address</span>
+<span class="sd">            Address</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_address</span><span class="p">(</span><span class="n">ADDRESS</span><span class="o">.</span><span class="n">BILLING</span><span class="p">,</span> <span class="n">address</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="Inquiry.shipping_address"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.shipping_address">[docs]</a>    <span class="k">def</span> <span class="nf">shipping_address</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">address</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the shipping address.</span>
+<span class="sd">            Arg: address - The shipping address, type Address</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_address</span><span class="p">(</span><span class="n">ADDRESS</span><span class="o">.</span><span class="n">SHIPPING</span><span class="p">,</span> <span class="n">address</span><span class="p">)</span></div>
+        
+<div class="viewcode-block" id="Inquiry.billing_phone_number"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.billing_phone_number">[docs]</a>    <span class="k">def</span> <span class="nf">billing_phone_number</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">billing_phone</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the billing phone number.</span>
+<span class="sd">            Arg: billing_phone - Billing phone number</span>
+<span class="sd">         &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;B2PN&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">billing_phone</span></div>
+
+<div class="viewcode-block" id="Inquiry.shipping_phone_number"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.shipping_phone_number">[docs]</a>    <span class="k">def</span> <span class="nf">shipping_phone_number</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shipping_phone</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the shipping phone number.</span>
+<span class="sd">            Arg: shipping_phone - shipping phone number</span>
+<span class="sd">         &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;S2PN&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">shipping_phone</span></div>
+
+<div class="viewcode-block" id="Inquiry.shipping_name"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.shipping_name">[docs]</a>    <span class="k">def</span> <span class="nf">shipping_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ship_name</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the shipping name.</span>
+<span class="sd">            Arg: ship_name - Shipping name</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;S2NM&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ship_name</span></div>
+
+<div class="viewcode-block" id="Inquiry.email_shipping"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.email_shipping">[docs]</a>    <span class="k">def</span> <span class="nf">email_shipping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shipping_email</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the shipping email address of the client.</span>
+<span class="sd">            Arg: shipping_email - shipping email</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;S2EM&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">shipping_email</span></div>
+
+<div class="viewcode-block" id="Inquiry.unique_customer_id"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.unique_customer_id">[docs]</a>    <span class="k">def</span> <span class="nf">unique_customer_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">unique_customer</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the unique ID or cookie set by merchant.</span>
+<span class="sd">            Arg: unique_customer - Customer-unique ID or cookie set by merchant.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;UNIQ&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">unique_customer</span></div>
+
+<div class="viewcode-block" id="Inquiry.ip_address"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.ip_address">[docs]</a>    <span class="k">def</span> <span class="nf">ip_address</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ip_adr</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the IP address. ipaddress</span>
+<span class="sd">        Arg: ip_adr - IP Address of the client</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;IPAD&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">ipaddress</span><span class="o">.</span><span class="n">IPv4Address</span><span class="p">(</span><span class="n">ip_adr</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="Inquiry.user_agent"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.user_agent">[docs]</a>    <span class="k">def</span> <span class="nf">user_agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">useragent</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the user agent string of the client.</span>
+<span class="sd">        Arg: useragent - user agent string of the client</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;UAGT&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">useragent</span></div>
+
+<div class="viewcode-block" id="Inquiry.timestamp"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.timestamp">[docs]</a>    <span class="k">def</span> <span class="nf">timestamp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_stamp</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())):</span>
+        <span class="sd">&quot;&quot;&quot;Set the timestamp (in seconds) since the UNIX epoch for when the UNIQ value was set.</span>
+<span class="sd">            Arg: time_stamp -  The timestamp</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;EPOC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">time_stamp</span></div>
+
+<div class="viewcode-block" id="Inquiry.shipment_type"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.shipment_type">[docs]</a>    <span class="k">def</span> <span class="nf">shipment_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shipment</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set shipment type</span>
+<span class="sd">            Arg: shipment -  type SHIPPINGTYPESTAT </span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">shipment</span> <span class="ow">in</span> <span class="n">SHIPPINGTYPESTAT</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;SHTP&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">shipment</span><span class="o">.</span><span class="n">value</span></div>
+
+<div class="viewcode-block" id="Inquiry.anid"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.anid">[docs]</a>    <span class="k">def</span> <span class="nf">anid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">anid_order</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the anid</span>
+<span class="sd">            Automatic Number Identification (ANI) submitted with order. If the ANI cannot be determined, </span>
+<span class="sd">            merchant must pass 0123456789 as the ANID. This field is only valid for MODE=P RIS submissions.</span>
+<span class="sd">            Arg: anid_order - Anid of the client</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s2">&quot;ANID&quot;</span><span class="p">,</span> <span class="n">anid_order</span><span class="p">);</span></div>
+
+<div class="viewcode-block" id="Inquiry.company_name"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.company_name">[docs]</a>    <span class="k">def</span> <span class="nf">company_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the name of the company.</span>
+<span class="sd">        Arg: name - Name of the company</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;NAME&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span></div>
+
+<div class="viewcode-block" id="Inquiry.website"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.website">[docs]</a>    <span class="k">def</span> <span class="nf">website</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">web_site</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the website.</span>
+<span class="sd">            Arg: site - the website</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;SITE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">web_site</span></div>
+
+<div class="viewcode-block" id="Inquiry.shopping_cart"><a class="viewcode-back" href="../../sdkpython.html#sdkpython.enumtest.Inquiry.shopping_cart">[docs]</a>    <span class="k">def</span> <span class="nf">shopping_cart</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cart</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the shopping cart.</span>
+<span class="sd">            Arg: cart - Cart items in the shopping cart, type Cart</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">CartItem</span><span class="p">,</span> <span class="n">cart</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cart</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;PROD_TYPE[</span><span class="si">%i</span><span class="s2">]&quot;</span><span class="o">%</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">product_type</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;PROD_ITEM[</span><span class="si">%i</span><span class="s2">]&quot;</span><span class="o">%</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">item_name</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;PROD_DESC[</span><span class="si">%i</span><span class="s2">]&quot;</span><span class="o">%</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">description</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;PROD_QUANT[</span><span class="si">%i</span><span class="s2">]&quot;</span><span class="o">%</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">quantity</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;PROD_PRICE[</span><span class="si">%i</span><span class="s2">]&quot;</span><span class="o">%</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">price</span></div></div>
+
+
+<span class="n">p</span> <span class="o">=</span> <span class="n">Inquiry</span><span class="p">()</span>
+<span class="n">p</span><span class="o">.</span><span class="n">shipment_type</span><span class="p">(</span><span class="n">shipment</span><span class="o">=</span><span class="n">SHIPPINGTYPESTAT</span><span class="o">.</span><span class="n">NEXDAY</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">currency_set</span><span class="p">(</span><span class="n">CURRENCYTYPE</span><span class="o">.</span><span class="n">AUD</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">request_mode</span><span class="p">(</span><span class="n">INQUIRYMODE</span><span class="o">.</span><span class="n">DEFAULT</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">gender_user</span><span class="p">(</span><span class="n">GENDER</span><span class="o">.</span><span class="n">FEMALE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Module code</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <form class="search" action="../../search.html" method="get">
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2017, Yordanka Spahieva.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 1.6.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.10</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

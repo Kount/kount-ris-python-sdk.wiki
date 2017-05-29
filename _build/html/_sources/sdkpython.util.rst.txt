@@ -1,0 +1,94 @@
+sdkpython\.util package
+=======================
+
+Submodules
+----------
+
+sdkpython\.util\.address module
+-------------------------------
+
+.. automodule:: sdkpython.util.address
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.cartitem module
+--------------------------------
+
+.. automodule:: sdkpython.util.cartitem
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.khash module
+-----------------------------
+
+.. automodule:: sdkpython.util.khash
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.payment module
+-------------------------------
+
+.. automodule:: sdkpython.util.payment
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.ris\_validation\_exception module
+--------------------------------------------------
+
+.. automodule:: sdkpython.util.ris_validation_exception
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.risexception module
+------------------------------------
+
+.. automodule:: sdkpython.util.risexception
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.test\_six module
+---------------------------------
+
+.. automodule:: sdkpython.util.test_six
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.validation\_error module
+-----------------------------------------
+
+.. automodule:: sdkpython.util.validation_error
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.xml\_dict module
+---------------------------------
+
+.. automodule:: sdkpython.util.xml_dict
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+sdkpython\.util\.xmlparser module
+---------------------------------
+
+.. automodule:: sdkpython.util.xmlparser
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+
+Module contents
+---------------
+
+.. automodule:: sdkpython.util
+    :members:
+    :undoc-members:
+    :show-inheritance:

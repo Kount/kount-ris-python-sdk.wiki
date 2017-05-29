@@ -1,0 +1,10 @@
+sdkpython\.resources package
+============================
+
+Module contents
+---------------
+
+.. automodule:: sdkpython.resources
+    :members:
+    :undoc-members:
+    :show-inheritance:

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>sdkpython.tests.test_khash &#8212; sdkpython 1.0.0 documentation</title>
+    
+    <link rel="stylesheet" href="../../../_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../../../',
+        VERSION:     '1.0.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true,
+        SOURCELINK_SUFFIX: '.txt'
+      };
+    </script>
+    <script type="text/javascript" src="../../../_static/jquery.js"></script>
+    <script type="text/javascript" src="../../../_static/underscore.js"></script>
+    <script type="text/javascript" src="../../../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+   
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  </head>
+  <body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for sdkpython.tests.test_khash</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="c1"># This file is part of the Kount python sdk project (https://bitbucket.org/panatonkount/sdkpython)</span>
+<span class="c1"># Copyright (C) 2017 Kount Inc. All Rights Reserved.</span>
+<span class="s2">&quot;TestKhash&quot;</span>
+<span class="kn">import</span> <span class="nn">unittest</span>
+<span class="kn">from</span> <span class="nn">util.khash</span> <span class="k">import</span> <span class="n">Khash</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s2">&quot;yordanka.spahieva@sirma.bg&quot;</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s2">&quot;Development&quot;</span>
+
+
+<div class="viewcode-block" id="TestKhash"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash">[docs]</a><span class="k">class</span> <span class="nc">TestKhash</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="s2">&quot;Khash class test cases&quot;</span>
+<div class="viewcode-block" id="TestKhash.setUp"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.setUp">[docs]</a>    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">Khash</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;4111111111111111&quot;</span><span class="p">,</span> <span class="s1">&#39;5199185454061655&#39;</span><span class="p">,</span>
+                              <span class="mi">4259344583883</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expected</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;WMS5YA6FUZA1KC&#39;</span><span class="p">,</span> <span class="s1">&#39;2NOQRXNKTTFL11&#39;</span><span class="p">,</span> <span class="s1">&#39;FEXQI1QS6TH2O5&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span> <span class="o">=</span> <span class="s1">&#39;666666&#39;</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_token_valid"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_token_valid">[docs]</a>    <span class="k">def</span> <span class="nf">test_token_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;valid token&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s2">&quot;BADTOKGM3BD98ZY871QB&quot;</span><span class="p">,</span>
+                         <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s2">&quot;BADTOKEN&quot;</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s2">&quot;000738F16NA2S935A5HY&quot;</span><span class="p">,</span>
+                         <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s2">&quot;0007380568572514&quot;</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">plain_text</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span><span class="p">):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="n">plain_text</span><span class="p">)</span>
+            <span class="n">expected</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span><span class="p">[</span><span class="n">i</span><span class="p">])[:</span><span class="mi">6</span><span class="p">],</span>
+                                 <span class="bp">self</span><span class="o">.</span><span class="n">expected</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">card_solted</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">khashed</span><span class="p">(</span><span class="n">card_solted</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_token_invalid"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_token_invalid">[docs]</a>    <span class="k">def</span> <span class="nf">test_token_invalid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;invalid token&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">&#39;10**20GA6AXR02LVUE5X&#39;</span><span class="p">,</span>
+                         <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s2">&quot;10**200&quot;</span><span class="p">))</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=-</span><span class="mi">42</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="mi">10</span><span class="o">**</span><span class="mi">200</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s2">&quot;Beatles&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">card_solted</span><span class="p">,</span> <span class="s2">&quot;Beatle5STRFTYPXBR14E&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">khashed</span><span class="p">(</span><span class="n">card_solted</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_payment_token</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s2">&quot;John&quot;</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_hash_gift_card"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_hash_gift_card">[docs]</a>    <span class="k">def</span> <span class="nf">test_hash_gift_card</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;gift card&quot;</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span><span class="p">)):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span><span class="p">,</span>
+                                                <span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">expected</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">card_solted</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">khashed</span><span class="p">(</span><span class="n">card_solted</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_hash_gift_card_int_merchantid"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_hash_gift_card_int_merchantid">[docs]</a>    <span class="k">def</span> <span class="nf">test_hash_gift_card_int_merchantid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;test_hash_gift_card_int_merchantid&quot;</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span><span class="p">)):</span>
+            <span class="n">card_solted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span><span class="p">,</span>
+                                                <span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">expected</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">card_solted</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">khashed</span><span class="p">(</span><span class="n">card_solted</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_list_for_hash_empty"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_list_for_hash_empty">[docs]</a>    <span class="k">def</span> <span class="nf">test_list_for_hash_empty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;list_for_hash_empty&quot;</span>
+        <span class="n">list_for_hash</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span><span class="p">,</span> <span class="n">list_for_hash</span><span class="p">)</span></div>
+        <span class="c1">#self.assertEqual(card_solted, &#39;666666TBNC2MTR28JOUY&#39;)</span>
+
+<div class="viewcode-block" id="TestKhash.test_list_for_hash_none"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_list_for_hash_none">[docs]</a>    <span class="k">def</span> <span class="nf">test_list_for_hash_none</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;hash_none&quot;</span>
+        <span class="n">list_for_hash</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span><span class="p">,</span> <span class="n">list_for_hash</span><span class="p">)</span></div>
+        <span class="c1">#self.assertEqual(card_solted, &#39;6666663RQF4EOYA9EUUI&#39;)</span>
+
+<div class="viewcode-block" id="TestKhash.test_gift_card_empty_values"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_gift_card_empty_values">[docs]</a>    <span class="k">def</span> <span class="nf">test_gift_card_empty_values</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;gift_card_empty_values&quot;</span>
+        <span class="n">list_for_hash</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">merchant_id</span><span class="p">,</span> <span class="n">list_for_hash</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_gift_card_no_merchant"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_gift_card_no_merchant">[docs]</a>    <span class="k">def</span> <span class="nf">test_gift_card_no_merchant</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;gift card without merchant&quot;</span>
+        <span class="n">list_for_hash</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">merchant_id</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="n">merchant_id</span><span class="p">,</span> <span class="n">list_for_hash</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_gift_card_merchant_empty_str"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_gift_card_merchant_empty_str">[docs]</a>    <span class="k">def</span> <span class="nf">test_gift_card_merchant_empty_str</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;gift_card_merchant_empty_str&quot;</span>
+        <span class="n">merchant_id</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="n">merchant_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">list_for_hash</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_list_for_hash_merchant_none"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_list_for_hash_merchant_none">[docs]</a>    <span class="k">def</span> <span class="nf">test_list_for_hash_merchant_none</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;list_for_hash_merchant_none&quot;</span>
+        <span class="n">list_for_hash</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">merchant_id</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="n">merchant_id</span><span class="p">,</span> <span class="n">list_for_hash</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="TestKhash.test_list_for_hash_args_missing"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_khash.TestKhash.test_list_for_hash_args_missing">[docs]</a>    <span class="k">def</span> <span class="nf">test_list_for_hash_args_missing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;list_for_hash_args_missing&quot;</span>
+        <span class="n">list_for_hash</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">merchant_id</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">hash_gift_card</span><span class="p">(</span><span class="n">merchant_id</span><span class="p">,</span> <span class="n">list_for_hash</span><span class="p">)</span></div></div>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../../index.html">Documentation overview</a><ul>
+  <li><a href="../../index.html">Module code</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <form class="search" action="../../../search.html" method="get">
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2017, Yordanka Spahieva.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 1.6.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.10</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

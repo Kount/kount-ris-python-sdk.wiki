@@ -1,0 +1,201 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>sdkpython.tests.test_xml_to_dict &#8212; sdkpython 1.0.0 documentation</title>
+    
+    <link rel="stylesheet" href="../../../_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+    
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '../../../',
+        VERSION:     '1.0.0',
+        COLLAPSE_INDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true,
+        SOURCELINK_SUFFIX: '.txt'
+      };
+    </script>
+    <script type="text/javascript" src="../../../_static/jquery.js"></script>
+    <script type="text/javascript" src="../../../_static/underscore.js"></script>
+    <script type="text/javascript" src="../../../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+   
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  </head>
+  <body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for sdkpython.tests.test_xml_to_dict</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="c1"># This file is part of the Kount python sdk project (https://bitbucket.org/panatonkount/sdkpython)</span>
+<span class="c1"># Copyright (C) 2017 Kount Inc. All Rights Reserved.</span>
+<span class="s2">&quot;Test XML to python dict&quot;</span>
+<span class="kn">import</span> <span class="nn">unittest</span>
+<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">from</span> <span class="nn">util.xmlparser</span> <span class="k">import</span> <span class="n">xml_to_dict</span>
+<span class="kn">from</span> <span class="nn">settings</span> <span class="k">import</span> <span class="n">resource_folder</span><span class="p">,</span> <span class="n">xml_filename</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s2">&quot;Yordanka Spahieva&quot;</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s2">&quot;yordanka.spahieva@sirma.bg&quot;</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s2">&quot;Development&quot;</span>
+
+
+<span class="n">xml_filename_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s1">&#39;..&#39;</span><span class="p">,</span>
+                                 <span class="n">resource_folder</span><span class="p">,</span> <span class="n">xml_filename</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="TestXMLtoDict"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_xml_to_dict.TestXMLtoDict">[docs]</a><span class="k">class</span> <span class="nc">TestXMLtoDict</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="s2">&quot;parse xml from sdk to python dict&quot;</span>
+<div class="viewcode-block" id="TestXMLtoDict.test_xml_to_dict"><a class="viewcode-back" href="../../../sdkpython.tests.html#sdkpython.tests.test_xml_to_dict.TestXMLtoDict.test_xml_to_dict">[docs]</a>    <span class="k">def</span> <span class="nf">test_xml_to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;xml_to_dict&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxDiff</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">xml_to_dict</span><span class="p">(</span><span class="n">xml_filename_path</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;ANID&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;64&#39;</span><span class="p">,</span> <span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;P&#39;</span><span class="p">],</span> <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;AUTH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[AD]$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;AVST&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[MNX]?$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;AVSZ&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[MNX]?$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;B2A1&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;B2A2&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;B2CC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;2&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;B2CI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;B2PC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;16&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;B2PN&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;32&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;B2ST&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;BPREMISE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;BSTREET&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;CASH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^</span><span class="se">\\</span><span class="s1">d{1,15}$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;CAT1&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;16&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;CAT2&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;16&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;CURR&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">,</span> <span class="s1">&#39;J&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[A-Z]</span><span class="si">{3}</span><span class="s1">$&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;CUSTOMER_ID&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;W&#39;</span><span class="p">,</span> <span class="s1">&#39;J&#39;</span><span class="p">],</span> <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;CVVR&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[MNX]?$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;DOB&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s2">&quot;^(19|20)</span><span class="se">\\</span><span class="s2">d</span><span class="se">\\</span><span class="s2">d-(0[1-9]|1[012])-&quot;</span>
+                              <span class="s2">&quot;(0[1-9]|[12][0-9]|3[01])$&quot;</span><span class="p">},</span>
+            <span class="s1">&#39;EMAL&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;64&#39;</span><span class="p">,</span> <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^.+@.+</span><span class="se">\\</span><span class="s1">..+$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;EPOC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^</span><span class="se">\\</span><span class="s1">d{9,10}$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;FRMT&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;4&#39;</span><span class="p">,</span> <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[JSON]+$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;GENDER&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[MFmf]?$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;IPAD&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;16&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">,</span> <span class="s1">&#39;J&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s2">&quot;^</span><span class="se">\\</span><span class="s2">b(?:(?:25[0-5]|2[0-4][0-9]|[01]?&quot;</span>
+                               <span class="s2">&quot;[0-9][0-9]?)</span><span class="se">\\</span><span class="s2">.)</span><span class="si">{3}</span><span class="s2">(?:25[0-5]|2[0-4]&quot;</span>
+                               <span class="s2">&quot;[0-9]|[01]?[0-9][0-9]?)</span><span class="se">\\</span><span class="s2">b$&quot;</span><span class="p">,</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;LAST4&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^([a-zA-Z0-9]</span><span class="si">{4}</span><span class="s1">)?$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;MACK&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[YN]$&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;MERC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^</span><span class="se">\\</span><span class="s1">d</span><span class="si">{6}</span><span class="s1">$&#39;</span><span class="p">,</span> <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;MODE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^Q|P|U|X|W|J$&#39;</span><span class="p">,</span> <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;NAME&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;64&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;ORDR&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;32&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;PROD_DESC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;255&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;PROD_ITEM&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;255&#39;</span><span class="p">,</span> <span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">],</span>
+                          <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;PROD_PRICE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">],</span>
+                           <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[0-9]+$&#39;</span><span class="p">,</span>
+                           <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;PROD_QUANT&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">],</span>
+                           <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[0-9]+$&#39;</span><span class="p">,</span>
+                           <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;PROD_TYPE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;255&#39;</span><span class="p">,</span> <span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">],</span>
+                          <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;PTYP&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">,</span> <span class="s1">&#39;J&#39;</span><span class="p">],</span> <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^.+$&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;RFCB&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^[RC]?$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2A1&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2A2&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2CC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;2&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2CI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2EM&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;64&#39;</span><span class="p">,</span> <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^.+@.+</span><span class="se">\\</span><span class="s1">..+$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2NM&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;64&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2PC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;16&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2PN&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;32&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;S2ST&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;SESS&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;32&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;SHTP&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^(SD|ND|2D|ST)?$&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;SITE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;8&#39;</span><span class="p">,</span> <span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;SPREMISE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;SSTREET&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;256&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;TOTL&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">,</span> <span class="s1">&#39;J&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^</span><span class="se">\\</span><span class="s1">d{1,15}$&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;TRAN&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;32&#39;</span><span class="p">,</span> <span class="s1">&#39;mode&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+            <span class="s1">&#39;UAGT&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;1024&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;UNIQ&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_length&#39;</span><span class="p">:</span> <span class="s1">&#39;32&#39;</span><span class="p">},</span>
+            <span class="s1">&#39;VERS&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;reg_ex&#39;</span><span class="p">:</span> <span class="s1">&#39;^</span><span class="se">\\</span><span class="s1">d</span><span class="si">{4}</span><span class="s1">$&#39;</span><span class="p">,</span> <span class="s1">&#39;required&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">actual</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">len</span><span class="p">(</span><span class="n">expected</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">actual</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">expected</span><span class="p">)</span></div></div>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../../index.html">Documentation overview</a><ul>
+  <li><a href="../../index.html">Module code</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <form class="search" action="../../../search.html" method="get">
+      <div><input type="text" name="q" /></div>
+      <div><input type="submit" value="Go" /></div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2017, Yordanka Spahieva.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 1.6.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.10</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
