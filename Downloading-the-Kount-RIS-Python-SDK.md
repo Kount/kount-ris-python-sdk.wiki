@@ -12,8 +12,8 @@ Kount allows developers to download the SDK library from the [[Python SDK github
 * Clone the [[SDK repository|https://github.com/Kount/kount-ris-python-sdk]] to your machine
   * use your preferred Git client
   * console:
-    * `git clone https://github.com/Kount/kount-ris-java-sdk.git`
-    * `git clone git@github.com:Kount/kount-ris-java-sdk.git`
+    * `git clone https://github.com/Kount/kount-ris-python-sdk.git`
+    * `git clone git@github.com:Kount/kount-ris-python-sdk.git`
 * Use your favorite python IDE
   * Komodo IDE/Edit
   * Scite
