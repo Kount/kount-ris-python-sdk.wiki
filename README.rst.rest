@@ -26,7 +26,7 @@ How to build the SDK and run integration tests in root directory?
 
 
 ### Setting up IDE projects
-* Komodo IDE/Edit, Scite, Visual Studio - have automatic python integration
+* Komodo IDE/Edit, Scite, Visual Studio - have automatic python integration. Use your favorite one.
 
 ### Who do I talk to?
 
