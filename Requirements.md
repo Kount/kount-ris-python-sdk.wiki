@@ -13,19 +13,20 @@ Older Python versions that do not implement TLSv1.2 will be prohibited from acce
 See below for instructions to check your interpreter's TLS version. 
 To check your Python interpreter's TLS version, install the "requests" package and run a command. For example, for _Python 2:_
 
-`python2 -m pip install --upgrade requests`
+```
+python2 -m pip install --upgrade requests
+python2 -c "import requests; 
+print(requests.get('https://www.howsmyssl.com/a/check', verify=False).json()['tls_version'])"
 
-`python2 -c "import requests; `
-
-`print(requests.get('https://www.howsmyssl.com/a/check', verify=False).json()['tls_version'])"`
+```
 
 _Or Python 3:_
 
-`python3 -m pip install --upgrade requests`
-
-`python3 -c "import requests; `
-
-`print(requests.get('https://www.howsmyssl.com/a/check', verify=False).json()['tls_version'])"`
+```
+python3 -m pip install --upgrade requests
+python3 -c "import requests; 
+print(requests.get('https://www.howsmyssl.com/a/check', verify=False).json()['tls_version'])"
+```
 
 If you see "_****TLS 1.2****_", your interpreter's TLS is up to date. If you see "TLS 1.0" or an error like "tlsv1 alert protocol version", then you must upgrade.
 Mac users should pay special attention. So far, the system Python shipped with MacOS does not yet support TLSv1.2 in any MacOS version. Fortunately, it's easy to install a modern Python alongside the MacOS system Python. Either download Python 3.6 from python.org, or for Python 2.7 with the latest TLS, use Homebrew. Both methods of installing Python will continue working after June 2018.
@@ -39,4 +40,4 @@ The Kount RIS Python SDK provides means for validation of most of the request pa
 The SDK utilizes specific hashing methods to encrypt and transmit sensitive client data like credit card and gift card numbers.
 
 ---
-Next step: [[SDK Requirements|Requirements]]
+Next step: [[Downloading the Kount RIS Python SDK|Downloading-the-Kount-RIS-Python-SDK]]
