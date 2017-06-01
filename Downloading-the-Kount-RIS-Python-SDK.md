@@ -5,7 +5,7 @@ We provide a couple of ways to obtain the Python SDK: either pip, or download th
 ```pip install kount_ris_sdk```
 **TODO**
 
-### Download the SDK from girhub
+### Download the SDK from GitHub
 
 Kount allows developers to download the SDK library from the [[Python SDK github repository|https://github.com/Kount/kount-ris-python-sdk]]. Please follow the next steps if you need help with this process:
 
