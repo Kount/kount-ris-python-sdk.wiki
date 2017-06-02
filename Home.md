@@ -32,7 +32,7 @@ How to build the SDK and run integration & unit tests in root directory?
     python2 -m tests.test_ris_test_suite
     python -m  tests.test_basic_connectivity
 
-i_f the real salt is in class Khash, all tests in tests/test_khash.py will be executed:_
+__if the real salt is in class Khash, all tests in tests/test_khash.py will be executed:__
 ```
 ~/Kount$ python3.5 -m pytest tests
 =============== test session starts =============================
