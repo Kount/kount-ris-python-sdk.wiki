@@ -62,5 +62,6 @@ Fields that need to be modified are:
 ### resources:
 1. test/json_test.py - example data from https://kopana.atlassian.net/wiki/display/KS/Testing
 1. resources/validate.xml - Kount xml, used for request's validation
+1. kount.util.xml_dict.py - generated from xmlparser.py, must be updated if xml_filename = 'validate.xml' from settings.py is changed
 
 
