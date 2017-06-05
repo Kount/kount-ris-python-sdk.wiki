@@ -9,7 +9,7 @@
   * [Creating request objects](/Kount/kount-ris-python-sdk/wiki/Making-requests-to-the-Kount-RIS#creating-request-objects)
   * [Explanation of the request](/Kount/kount-ris-python-sdk/wiki/Making-requests-to-the-Kount-RIS#explanation-of-the-request)
 * [Response description](/Kount/kount-ris-python-sdk/wiki/Response-description)
-* [SDK Integration Tests](/Kount/kount-ris-python-sdk/wiki/SDK-Integration-Tests)
+* [SDK Integration SDK Integration & Unit Tests](/Kount/kount-ris-python-sdk/wiki/SDK-Integration-Tests-&-Unit-Tests)
 * [Connection Troubleshooting](/Kount/kount-ris-python-sdk/wiki/Connection-troubleshooting)
 ### Going deeper
 * [Advanced documentation](/Kount/kount-ris-python-sdk/wiki/Advanced)
