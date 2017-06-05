@@ -6,7 +6,7 @@ Before you make your RIS call, you need to have received (or created) the follow
 * URL for (test) RIS calls - `url_api`, currently `url_api = "https://risk.beta.kount.net"` in [test_api_kount.py](https://github.com/Kount/kount-ris-python-sdk/blob/master/tests/test_api_kount.py)
 * API key, a JWT key used for authentication, `key` parameter in class Client /[client.py](https://github.com/Kount/kount-ris-python-sdk/blob/master/kount/client.py)/, used to perform communication with the RIS server.
 * Hashing SALT phrase used to encrypt sensitive data, `salt` - must be set in class Khash /[util/khash.py](https://github.com/Kount/kount-ris-python-sdk/blob/master/kount/util/khash.py)/ Currently: `salt = 'very secret salt provided by Kount'`
-
+* kount/util/xml_dict.py - generated from xmlparser.py, must be updated if 'validate.xml' from settings.py is changed 
 
 ### Creating request objects
 There are two types of requests that can be performed through the SDK -- `Inquiry` and `Update`. Those have various modes which will be discussed later on.
