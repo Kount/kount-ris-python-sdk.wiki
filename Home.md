@@ -22,7 +22,7 @@ or
 install all dependencies from [requirements.txt](https://github.com/Kount/kount-ris-python-sdk/blob/master/requirements.txt)
  with
 
-`pip install - r requirements.txt`
+`pip install -r requirements.txt`
 
 How to build the SDK and run integration & unit tests in root directory?
 
