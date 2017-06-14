@@ -21,7 +21,6 @@ or
 
         // only for python 2.7.13, uncomment them in [requirements.txt](https://github.com/Kount/kount-ris-python-sdk/blob/master/requirements.txt):
 
-        * enum
         * pathlib
 
 
