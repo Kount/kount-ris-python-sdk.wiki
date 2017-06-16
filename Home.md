@@ -139,7 +139,31 @@ E   ValueError: Configured SALT phrase is incorrect.
 =================================================== 4 error in 0.29 seconds =================================
 
 ```
+**Note:**
+In order to receive more tests' info (like _debug errors_ from raised exceptions in tests), use:
+```
+~Kount$ python3 -m unittest discover tests
+...validation errors = ['Regex ^.+@.+\\..+$ invalid for S2EM']
+....validation errors = ['Regex ^.+@.+\\..+$ invalid for EMAL']
+.validation errors = ['max_length 65 invalid for EMAL']
+.....validation errors = ['Regex ^.+@.+\\..+$ invalid for EMAL']
+.validation errors = ['max_length 8991 invalid for S2NM']
+ValueError - Expecting value: line 1 column 1 (char 0)
+validation errors = ['max_length 56943 invalid for S2NM']
+ValueError - Expecting value: line 1 column 1 (char 0)
+....validation errors = ['Regex ^.+@.+\\..+$ invalid for EMAL']
+.validation errors = ['max_length 8991 invalid for S2NM']
+ValueError - Expecting value: line 1 column 1 (char 0)
+validation errors = ['max_length 56943 invalid for S2NM']
+ValueError - Expecting value: line 1 column 1 (char 0)
+...............................validation errors = ['Mode J invalid for MACK', 'Mode J invalid for SESS', 'Mode J invalid for SITE', 'Mode J invalid for PROD_QUANT[0]', 'Mode J invalid for PROD_ITEM[0]', 'Mode J invalid for PROD_PRICE[0]', 'Mode J invalid for PROD_TYPE[0]']
+.............validation errors = ['Mode J invalid for MACK', 'Mode J invalid for SESS', 'Mode J invalid for SITE', 'Mode J invalid for PROD_QUANT[0]', 'Mode J invalid for PROD_ITEM[0]', 'Mode J invalid for PROD_PRICE[0]', 'Mode J invalid for PROD_TYPE[0]']
+......................
+----------------------------------------------------------------------
+Ran 85 tests in 71.508s
 
+OK
+``` 
 The coverage can be measured with"
 ```
 ~/Kount$ coverage run -m unittest discover tests
