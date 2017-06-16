@@ -13,17 +13,21 @@ Each Kount client, upon negotiating an NDA, is going to receive the following co
 
 ### Setting SALT phrase
 
-In order to run the set of integration tests, it is required to correctly set the SALT phrase in **Khas class**. Feel free to set as a system variable, put it in local_settings.pt /Django users/, etc.
+In order to run the set of integration tests, it is required to correctly set the SALT phrase in **Khas class**. Feel free to set as a system variable, put it in local_settings.pt /Django users/, etc. Configure it in settings.py
 ```
 class Khash(object):
     """
     Uninstantiable class constructor.
     Class for creating Kount RIS KHASH encoding payment tokens.
     """
-    salt = 'very secret salt provided by Kount'
+    iv = SALT
 ```
 
-If the default salt replaced with the correct one, all tests in run test_khash.py will be executed. Else some tests will be skipped because the __@unittest.skipIf__.
+If the default salt replaced with the correct one, all tests in run test_khash.py will be executed. Else the integration tests with salt will fail with
+```
+ValueError: Configured SALT phrase is incorrect.
+```
+They easily can be skipped because the __@unittest.skipIf__.
 ```
 class TestKhash(unittest.TestCase):
     "Khash class test cases"
@@ -34,8 +38,8 @@ class TestKhash(unittest.TestCase):
         self.expected = ['WMS5YA6FUZA1KC', '2NOQRXNKTTFL11', 'FEXQI1QS6TH2O5']
         self.merchant_id = '666666'
 
-    @unittest.skipIf("Kount" in Khash.salt, "replace fake salt in class Khash"
-                     " - khash.py with salt from Kount")
+    @unittest.skipIf("fake salt" in Khash.salt, "Please, configure the salt in kount.settings "
+                     "with salt from Kount")
     def test_token_valid(self):
         ...
 ```
@@ -45,8 +49,7 @@ Fields that need to be modified are:
 * MERCHANT_ID
 * URL_API
 * TIMEOUT # request timeout in seconds
-* RAISE_ERRORS # if  True - raise errors instead of logging in debugger
-
+* RAISE_ERRORS # if  True - raise errors instead of logging with **logger.error**
 
 ### unit tests:
 1. test_address.py
@@ -55,13 +58,12 @@ Fields that need to be modified are:
 1. test_ris_validation_exception.py
 1. test_ris_validator.py
 1. test_validation_error.py
-1. test_xml_to_dict.py
 1. test_xmlparser.py
 1. test_khash.py
+1. json_test.py - example data from https://kopana.atlassian.net/wiki/display/KS/Testing
 
 ### resources:
-1. test/json_test.py - example data from https://kopana.atlassian.net/wiki/display/KS/Testing
 1. resources/validate.xml - Kount xml, used for request's validation
-1. kount.util.xml_dict.py - generated from xmlparser.py, must be updated if xml_filename = 'validate.xml' from settings.py is changed
+1. resources/correct_salt_cryp.py - sha-256 of the correct salt, used for validation
 
 
