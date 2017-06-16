@@ -139,8 +139,17 @@ E   ValueError: Configured SALT phrase is incorrect.
 =================================================== 4 error in 0.29 seconds =================================
 
 ```
-**Note:**
-In order to receive more tests' info (like _debug errors_ from raised exceptions in tests), use:
+**Note: run tests with unittest** (displayed info like _debug errors_ from raised exceptions in tests):
+
+* with verbosity
+
+```
+~Kount$ python3 -m unittest discover tests -v
+...
+test_long request ... validation errors = ['max_length 8991 invalid for S2NM']
+...
+```
+* without verbosity
 ```
 ~Kount$ python3 -m unittest discover tests
 ...validation errors = ['Regex ^.+@.+\\..+$ invalid for S2EM']
@@ -164,7 +173,8 @@ Ran 85 tests in 71.508s
 
 OK
 ``` 
-The coverage can be measured with"
+
+The coverage can be measured with:
 ```
 ~/Kount$ coverage run -m unittest discover tests
 .....................................................................................
