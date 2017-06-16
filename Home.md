@@ -139,7 +139,7 @@ E   ValueError: Configured SALT phrase is incorrect.
 =================================================== 4 error in 0.29 seconds =================================
 
 ```
-**Note: run tests with unittest** (displayed info like _debug errors_ from raised exceptions in tests):
+**Note: run tests with unittest** (displayed info like _logger errors_ from raised exceptions in tests):
 
 * with verbosity
 
