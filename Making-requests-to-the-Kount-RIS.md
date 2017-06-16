@@ -20,9 +20,14 @@ The usual structure of a `Request` usually consists of three parts:
 * Information about the customer making a purchase: personal data, geo-location, etc.
 * Information about the purchase: product name, category, quantity, price
 
-Let's create a sample `Inquiry` object and then send it to the RIS service.
+Let's create a sample `Inquiry` object and then send it to the RIS service. /**see test_inquiry.py**/
 ```
 #python
+from kount.util.khash import Khash
+from kount.settings import SALT as iv
+
+Khash.set_iv(iv)
+
 MERCHANT_ID = 999667
 EMAIL_CLIENT = "customer.name@email.com"
 SHIPPING_ADDRESS = Address("567 West S2A1 Court North", "",
@@ -42,10 +47,13 @@ def evaluate_inquiry():
     inquiry.merchant_acknowledgment_set(MERCHANTACKNOWLEDGMENT.TRUE)
     inquiry.website("DEFAULT")
     
-    #set customer information
+    #~ set customer information
     inquiry.unique_customer_id(session_id[:20])
     inquiry.ip_address(SITE_ID)
-    payment = CardPayment(PTOK)   # credit-card-number
+    payment = CardPayment(PTOK)   # credit-card-number, khashed=False
+    #~ or for khashed token
+    #~ payment = CardPayment(PTOKk, hashed=True)   # credit-card-number
+    #~ inquiry.khash_payment_encoding(enabled=True)
     inquiry.payment_set(payment) 
     inquiry.customer_name("SdkTestFirstName SdkTestLastName")
     inquiry.email_client(EMAIL_CLIENT)
@@ -65,6 +73,7 @@ def evaluate_inquiry():
     response_params = Response(response).params
     
     # do stuff with response
+
 ```
 
 ### Explanation of the request
@@ -77,6 +86,14 @@ Here is a short description of what's going on during request creation, followin
 `4`: IP address of the customer. The merchant can discover it or it can be obtained through the [[Data Collector|Data Collector]] service.  
 `5`: Set this to a correct credit number or select another payment method (for test purposes).  
 `6`: The total purchase amount represented in the lowest possible currency denomination (_example: cents for US Dollars_)
+
+`7`: Different payment types /user defined/ can be created with NewPayment or Payment:
+
+```
+NewPayment(payment_type="PM42", payment_token=token, khashed=True) 
+Payment("PM42", token, False)
+Payment("PM42", token, True)
+```
 
 ---
 Next step: Get to know what Kount RIS is returning at the [[Response description]] section.  
