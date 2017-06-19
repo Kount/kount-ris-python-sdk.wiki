@@ -10,7 +10,6 @@ Before you make your RIS call, you need to have received (or created) the follow
     * any convenient file /like local_settings.py for Django users/ 
 
 Currently: `SALT = 'fake salt'` in settings.py
-* kount/util/xml_dict.py - generated from xmlparser.py, must be updated if 'validate.xml' from settings.py is changed 
 
 ### Creating request objects
 There are two types of requests that can be performed through the SDK -- `Inquiry` and `Update`. Those have various modes which will be discussed later on.
