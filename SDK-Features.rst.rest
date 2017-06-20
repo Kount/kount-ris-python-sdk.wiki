@@ -23,7 +23,7 @@ See below for instructions to check your interpreter's TLS version. To
 check your Python interpreter's TLS version, install the "requests"
 package and run a command. For example, for *Python 2:*
 
-
+:: 
 
     python2 -m pip install --upgrade requests
     python2 -c "import requests; 
@@ -31,7 +31,7 @@ package and run a command. For example, for *Python 2:*
 
 *Or Python 3:*
 
-
+::
 
     python3 -m pip install --upgrade requests
     python3 -c "import requests; 
