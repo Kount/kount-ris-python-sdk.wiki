@@ -1,3 +1,5 @@
+Predictive Response
+======================
 Predictive Response is a mechanism that can be used by Kount merchants
 to submit test requests and receive back predictable RIS responses. This
 means that a merchant, in order to test RIS, can generate a particular
@@ -15,7 +17,7 @@ override option. These User Defined Fields do not need to be created
 through the Agent Web Console, they can be simply passed in as
 additional fields in the Predictive Response RIS inquiry.
 
-*:warning: 
+*:warning:*
 In order to create a Predictive Response RIS Inquiry, the
 request must contain a specific email parameter in the EMAL field:
 ``predictive@Kount.com``.
