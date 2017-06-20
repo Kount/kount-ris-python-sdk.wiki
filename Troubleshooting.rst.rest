@@ -196,7 +196,7 @@ RIS Warning and Error Codes
 | 602           | ``SYS_NOPROCESS``     | Kount will not process particular transaction    |
 +---------------+-----------------------+--------------------------------------------------+
 | 701           | ``NO_HDR``            | No header found with ``merchantId = [XXXXX]``,   |
-| 1             |                       | ``session_id = [htot2kk5khpamo45f777q455]``,     |
+|               |                       | ``session_id = [htot2kk5khpamo45f777q455]``,     |
 |               |                       | ``trans=[122347]`` This error occurs when a RIS  |
 |               |                       | request goes to the database and there is no     |
 |               |                       | data available in the reply. The Update post had |
