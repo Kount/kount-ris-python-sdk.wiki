@@ -1,11 +1,11 @@
 Quick links
 =============
 
-* [[General Questions|Data-Collector-FAQ-and-Troubleshooting#general]] 
-* [[Iframe|Data-Collector-FAQ-and-Troubleshooting#iframe]] 
-* [[Session Identifier|Data-Collector-FAQ-and-Troubleshooting#session-identifier]]
-* [[Image|Data-Collector-FAQ-and-Troubleshooting#image]] 
-* [[Troubleshooting|Data-Collector-FAQ-and-Troubleshooting#troubleshooting]]
+* [[General Questions|Data-Collector-FAQ-and-Troubleshooting.rst#general]] 
+* [[Iframe|Data-Collector-FAQ-and-Troubleshooting.rst#iframe]] 
+* [[Session Identifier|Data-Collector-FAQ-and-Troubleshooting.rst#session-identifier]]
+* [[Image|Data-Collector-FAQ-and-Troubleshooting.rst#image]] 
+* [[Troubleshooting|Data-Collector-FAQ-and-Troubleshooting.rst#troubleshooting]]
 
 General:
 ========
@@ -133,7 +133,7 @@ Image
   Success Manager for further details. See example below (Secure
   Payments):
 
-.. figure:: images/secure-payments.png
+.. figure:: https://raw.githubusercontent.com/wiki/Kount/kount-ris-python-sdk/images/secure-payments.png
    :alt: secure-payments
 
 
