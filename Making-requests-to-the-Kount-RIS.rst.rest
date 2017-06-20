@@ -125,8 +125,17 @@ __ Advanced_
 
 --------------
 
- Next step: Get to know what Kount RIS is returning at the [[Response description|Responce_description.rst]] section.
- 
- Next step: Check the Advanced_ wiki page for detailed information on request parameters and SDK usage.
- 
- Next step: Examine the [[SDK Integration & Unit Tests|SDK-Integration-&-Unit-Tests.rst]] for more examples and insight on configuration
+.. _Responce_description: https://github.com/Kount/kount-ris-python-sdk/wiki/Responce_description.rst/
+
+__ Responce_description_ 
+
+.. _SDKIntegrationUnitTests: https://github.com/Kount/kount-ris-python-sdk/wiki/SDK-Integration-&-Unit-Tests.rst/
+
+__ SDKIntegrationUnitTests_ 
+
+
+*Next step*: Get to know what Kount RIS is returning at the Responce_description_ section.
+
+*Next step*: Check the Advanced_ wiki page for detailed information on request parameters and SDK usage.
+
+*Next step*: Examine the SDKIntegrationUnitTests_ for more examples and insight on configuration
