@@ -10,9 +10,9 @@ A couple of SDK-related tools also are worth mentioning. Those are
 instruments for client data collection, network and request
 troubleshooting.
 
--  [[Request types|Request types-and-Parameters]] -- all request types supported by the Kount RIS SDK and their designation
--  [[Session-related parameters|Session-related parameters]] --
+-  [[Request types|Request-types-and-Parameters.rst]] - all request types supported by the Kount RIS SDK and their designation
+-  [[Session-related parameters|Session-related-parameters.rst]] -
    parameters used to track the changes for a given purchase
--  [[List of supported payment types|Payment types]]
--  [[Data Collector Tool|Data Collector]]
--  [[Troubleshooting|Troubleshooting]]
+-  [[List of supported payment types|PaymentTypes.rst]]
+-  [[Data Collector Tool|Data-Collector.rst]]
+-  [[Troubleshooting|Troubleshooting.rst]]
