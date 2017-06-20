@@ -1,3 +1,6 @@
+Responce description
+===============================
+
 After a merchant has posted RIS information to Kount, a key-value pair
 string will be returned back to the merchant. The RIS response format
 will be the same that was specified in the RIS request, with the default
