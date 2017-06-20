@@ -21,15 +21,17 @@ Currently: ``SALT = 'fake salt'`` in `settings.py <https://github.com/Kount/koun
 Creating request objects
 ========================
 
-There are two types of requests that can be performed through the SDK --
+There are two types of requests that can be performed through the SDK -
 ``Inquiry`` and ``Update``. Those have various modes which will be
 discussed later on.
 
-The usual structure of a ``Request`` usually consists of three parts: \*
-Information about the merchant and processing instructions for the RIS
-service \* Information about the customer making a purchase: personal
-data, geo-location, etc. \* Information about the purchase: product
-name, category, quantity, price
+The usual structure of a ``Request`` usually consists of three parts: 
+
+* Information about **the merchant and processing instructions** for the RIS service 
+
+* Information about **the customer making a purchase**: personal data, geo-location, etc. 
+
+* Information about **the purchase**: product name, category, quantity, price
 
 Let's create a sample ``Inquiry`` object and then send it to the RIS
 service. /**see test\_inquiry.py**/
