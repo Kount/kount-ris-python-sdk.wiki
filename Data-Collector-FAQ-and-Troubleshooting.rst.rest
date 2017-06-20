@@ -125,7 +125,7 @@ Image
 | **Q:** Does it matter what the name of the file is?
 | If a customer were to inspect the source of the page there should be
   no indication of interaction from Kount. To alleviate the possibility
-  of a merchantвЂ™s customer questioning the interaction between Kount and
+  of a merchant's customer questioning the interaction between Kount and
   the merchant do not include any reference to Kount in the file name.
 
 | **Q:** Do you have an example of an image?
