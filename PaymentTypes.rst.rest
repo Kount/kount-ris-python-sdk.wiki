@@ -1,3 +1,6 @@
+PaymentTypes
+==============================
+
 The Kount RIS Python SDK defines a group of objects representing various
 payment types. Using those payment types with the
 ``Request.set_payment(...)`` method automatically sets the required
