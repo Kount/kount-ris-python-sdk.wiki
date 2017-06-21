@@ -22,4 +22,3 @@ Response.get\_errors() returns error list.
 
 --------------
 
-Next step: Check the `Advanced <https://github.com/Kount/kount-ris-python-sdk/wiki/Advanced.rst>`__ wiki page for detailed information on request parameters and SDK usage.

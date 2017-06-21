@@ -1,11 +1,11 @@
 Quick links
 =============
 
-* `General Questions <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#general>`__ 
-* `Iframe <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#iframe>`__
-* `Session Identifier <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#session-identifier>`__
-* `Image <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#image>`__
-* `Troubleshooting <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#troubleshooting>`__
+* `General Questions <#general>`__ 
+* `Iframe <#iframe>`__
+* `Session Identifier <#session-identifier>`__
+* `Image <#image>`__
+* `Troubleshooting <#troubleshooting>`__
 
 General:
 ========

@@ -4,7 +4,7 @@ download the package from github.
 Pip
 ===
 
-``pip install kount_ris_sdk`` **TODO**
+``pip install kount_ris_sdk``
 
 Download the SDK from GitHub 
 ============================
@@ -25,4 +25,3 @@ Please follow the next steps if you need help with this process:
    -  Scite
    -  Visual Studio
 
-   Next step: `Making a request to the Kount RIS <https://github.com/Kount/kount-ris-python-sdk/wiki/Making-requests-to-the-Kount-RIS.rst>`__

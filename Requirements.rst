@@ -12,4 +12,3 @@ with
 
 --------------
 
-Next step: `Downloading the Kount RIS Python SDK <https://github.com/Kount/kount-ris-python-sdk/wiki/Downloading-the-Kount-RIS-Python-SDK.rst>`__

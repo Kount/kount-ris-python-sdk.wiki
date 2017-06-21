@@ -9,27 +9,28 @@ Welcome to kount's documentation!
 .. toctree::
    :maxdepth: 2
 
-         advanced <Advanced.rst>
-         connection-troubleshooting <Connection-troubleshooting.rst>
-         Data-Collector-FAQ-and-Troubleshooting <Data-Collector-FAQ-and-Troubleshooting.rst>
-         Data-Collector <Data-Collector.rst>
+         README <README.rst>
+         SDK-Features <SDK-Features.rst>
+         Requirements <Requirements.rst>
          Downloading_the_KountRISPythonSDK <Downloading_the_KountRISPythonSDK.rst>
          Making-requests-to-the-Kount-RIS <Making-requests-to-the-Kount-RIS.rst>
-         PaymentTypes <PaymentTypes.rst>
-         PredictiveResponse <PredictiveResponse.rst>
-         README <README.rst>
-         Request-types-and-Parameters <Request-types-and-Parameters.rst>
-         Requirements <Requirements.rst>
          Responce_description <Responce_description.rst>
          SDK-Integration-&-Unit-Tests <SDK-Integration-&-Unit-Tests.rst>
+         Connection-troubleshooting <Connection-troubleshooting.rst>
+         Advanced <Advanced.rst>
+         Request-types-and-Parameters <Request-types-and-Parameters.rst>
+         PredictiveResponse <PredictiveResponse.rst>
+         Data-Collector <Data-Collector.rst>
+         Data-Collector-FAQ-and-Troubleshooting <Data-Collector-FAQ-and-Troubleshooting.rst>
+         PaymentTypes <PaymentTypes.rst>
          Session-related-Parameters <Session-related-Parameters.rst>
          Troubleshooting <Troubleshooting.rst>
          sdkpython <sdkpython.rst>
          util <util.rst>
+         resources <resources.rst>
+         tests <tests.rst>
 
 
-   :caption: Contents:
-     exceptions
 
 .. module:: kount
 .. module:: kount.client

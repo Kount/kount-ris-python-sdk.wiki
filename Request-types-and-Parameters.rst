@@ -34,8 +34,7 @@ order and the merchant wants them reflected into the Kount system.
 ``Update`` has two available values for the ``MODE`` parameter.
 
 +------------+--------------------+---------------------------------------------+
-| ``Update   | SDK Constant       | Description                                 |
-| MODE``      |                    |                                            |
+|   Update   | SDK Constant       | Description                                 |
 +============+====================+=============================================+
 | ``U``      | ``UPDATEMODE.NO_RE | Default update mode, only sends the update  |
 |            | SPONSE``           | event                                       |
@@ -156,16 +155,3 @@ labels cannot begin with a number.
 
 --------------
 
-Predictive Response
-===================
-
-Predictive Response is a mechanism that can be used by Kount merchants
-to submit test requests and receive back predictable RIS responses. This
-means that a merchant, in order to test RIS, can generate a particular
-request that is designed to provide one or more specific RIS responses
-and/or errors. The predictive response inquiries are not actual RIS
-inquiries, which means the data will never be submitted to the Kount
-internal database.
-
-Please, check the dedicated [[Predictive Response\|Predictive-response]]
-page.
