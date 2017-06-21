@@ -1,0 +1,61 @@
+Generating the documentation
+=======================================
+
+Both source code and rst /wiki pages/ will be included.
+
+Manually generation with files from **doc** folder 
+::
+
+   ~/Kount/doc$ make clean
+   Removing everything under '_build'...
+   ~/Kount/doc$ make html
+   Running Sphinx v1.6.2
+   making output directory...
+   loading pickled environment... not yet created
+   building [mo]: targets for 0 po files that are out of date
+   building [html]: targets for 20 source files that are out of date
+   updating environment: 20 added, 0 changed, 0 removed
+   reading sources... [100%] util                                                                                                                                                                              
+   ~/Kount/kount/client.py:docstring of kount.client.Client:3: WARNING: Unexpected indentation.
+   ~/Kount/kount/request.py:docstring of kount.request.Request.expiration_date:3: WARNING: Unexpected indentation.
+   ...
+   pickling environment... done
+   checking consistency... done
+   preparing documents... done
+   writing output... [100%] util                                                                                                                                                                               
+   generating indices... genindex py-modindex
+   highlighting module code... [100%] kount.util.address                                                                                                                                                       
+   writing additional pages... search
+   copying images... [100%] images/data-collector.png                                                                                                                                                          
+   copying static files... done
+   copying extra files... done
+   dumping search index in English (code: en) ... done
+   dumping object inventory... done
+   build succeeded, 30 warnings.
+
+   Build finished. The HTML pages are in _build/html.
+
+
+**NB** The SALT must not be included in the documentation. Be sure the **local_settings.py** is not in source directory by the time of generation. To check that:
+
+#. goto file:///home/user/Kount/doc/_build/html/_modules/kount/util/khash.html#Khash
+
+#. `iv = SALT` must be in class Khash 
+
+You could ignore the warning about Unexpected indentation - they pass the *pylint* check and improve the readability.
+
+--------------------------------
+
+**How to generate beautiful technical documentation** 
+
+You can convert documentation written as plain text files into beautiful HTML documentation using a tool called Sphinx.
+
+**Installing Sphinx**
+
+Sphinx is a documentation generation tool written in Python and it can be installed using *pip*. If you do not yet have pip installed on your system please have a look at the pip installation notes.
+
+
+```$ sudo pip install -U Sphinx```
+
+Follow the steps from http://docs.readthedocs.io/en/latest/getting_started.html
+This way you will upload the documentation on Read the Docs (url like http://kount-ris-sdk.readthedocs.io/)
