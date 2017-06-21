@@ -1,11 +1,11 @@
 Quick links
 =============
 
-* [[General Questions|Data-Collector-FAQ-and-Troubleshooting.rst#general]] 
-* [[Iframe|Data-Collector-FAQ-and-Troubleshooting.rst#iframe]] 
-* [[Session Identifier|Data-Collector-FAQ-and-Troubleshooting.rst#session-identifier]]
-* [[Image|Data-Collector-FAQ-and-Troubleshooting.rst#image]] 
-* [[Troubleshooting|Data-Collector-FAQ-and-Troubleshooting.rst#troubleshooting]]
+* `General Questions <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#general>`__ 
+* `Iframe <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#iframe>`__
+* `Session Identifier <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#session-identifier>`__
+* `Image <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#image>`__
+* `Troubleshooting <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst#troubleshooting>`__
 
 General:
 ========
@@ -156,7 +156,7 @@ Troubleshooting
 | **Q:** Have appropriate DNS entries, NATs, and firewall settings been
   configured correctly?
 | Due to the security concerns regarding test environments or production
-  environment the merchantвЂ™s network operations may need to verify that
+  environment the merchant's network operations may need to verify that
   proper access is available.
 
 | **Q:** Are the logo.htm and logo.gif files being interpreted as
