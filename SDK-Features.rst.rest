@@ -66,6 +66,3 @@ Sensitive information protection
 The SDK utilizes specific hashing methods to encrypt and transmit
 sensitive client data like credit card and gift card numbers.
 
---------------
-
-Next step: [[SDK Requirements|Requirements]]
