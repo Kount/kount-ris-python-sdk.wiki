@@ -1,5 +1,5 @@
 | Quick link: 
-* [[Data Collector FAQ and Troubleshooting|Data-Collector-FAQ-and-Troubleshooting]]
+* `Data Collector FAQ and Troubleshooting <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst>`__
 
 Feature description
 ===================
@@ -64,20 +64,19 @@ Sample code
 
 Although a bit ancient (.jsp lol), the following code example
 demonstrates how to code for the data collector. Additional details can
-be found in the [[Data Collector FAQ and
-Troubleshooting\|Data-Collector-FAQ-and-Troubleshooting]] page.
+be found in the `Data Collector FAQ and Troubleshooting <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst>`__ page.
 
  |   :warning: 
     All of the code presented here is for example purposes
     only. Any production implementation performed by the customer should
-    follow all internal code quality standards of the customerвЂ™s
+    follow all internal code quality standards of the customer's
     organization including security review.
 
 .. code:: html
 
     <!-- 
       HTML iframe example
-      Requirements вЂ“ The iframe has a minimum width=1 and height=1
+      Requirements - The iframe has a minimum width=1 and height=1
     -->
      
     <iframe width=1 height=1 frameborder=0 scrolling=no src='https://MERCHANT_URL/logo.htm?m=merchantId&s=sessionId'>
@@ -88,8 +87,8 @@ Phone-to-Web order submissions
 ==============================
 
 When a merchant submits phone orders via the same web page interface as
-a customer, the data regarding the merchantвЂ™s device is being sent to
-Kount, not the customerвЂ™s device data. This will cause order linking to
+a customer, the data regarding the merchant's device is being sent to
+Kount, not the customer's device data. This will cause order linking to
 occur and in time will elevate the score of all orders associated with
 the persona.
 
