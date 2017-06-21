@@ -21,6 +21,32 @@ Supported payment types:
 
 * ``PaypalPayment``
 
+* ``Apple Pay``
+
+* ``BPAY``
+
+* ``Carte Bleue``
+
+* ``ELV``
+
+* ``GiroPay``
+
+* ``Interac``
+
+* ``Mercado Pago``
+
+* ``Neteller``
+
+* ``POLi``
+
+* ``Single Euro Payments Area``
+
+* ``Skrill/Moneybookers``
+
+* ``Sofort``
+
+* ``Token``
+
 There are also several "system" payment types: 
 
 * ``NoPayment`` 
