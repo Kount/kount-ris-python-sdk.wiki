@@ -9,8 +9,7 @@ of the ``Request/Response`` objects during standard RIS communication.
    This parameter should be created by the merchant at the start of each
    new customer purchase. ``SESS`` is used to join the customer device
    data with the order data sent with the RIS request. If the merchant
-   uses the Kount [[Data Collector]] service to obtain customer device
-   information, then the same ``SESS`` value must be used for all RIS
+   uses the Kount `Data Collector <https://github.com/Kount/kount-ris-python-sdk/wiki/Data Collector.rst>`__ service to obtain customer device information, then the same ``SESS`` value must be used for all RIS
    calls starting with the one to the Data Collector service.
    Requirements for the parameter value are:
 -  alpha-numeric
