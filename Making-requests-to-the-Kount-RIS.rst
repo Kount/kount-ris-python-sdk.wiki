@@ -127,9 +127,3 @@ following the numbered comments in code
 
 .. _SDKIntegrationUnitTests: https://github.com/Kount/kount-ris-python-sdk/wiki/SDK-Integration-&-Unit-Tests.rst/
 
-
-*Next step*: Get to know what Kount RIS is returning at the `Responce_description <https://github.com/Kount/kount-ris-python-sdk/wiki/Responce_description.rst>`__ section.
-
-*Next step*: Check the `Advanced <https://github.com/Kount/kount-ris-python-sdk/wiki/Advanced.rst>`__ wiki page for detailed information on request parameters and SDK usage.
-
-*Next step*: Examine the SDKIntegrationUnitTests_ for more examples and insight on configuration
