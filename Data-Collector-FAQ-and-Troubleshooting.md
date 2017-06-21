@@ -84,8 +84,9 @@ obfuscates the communication between Kount and the customer.
  
 **Q:** Do you have an example of an image?  
     Yes, it can be provided upon request. Please contact your Client Success Manager for further details. See example below (Secure Payments):  
+![secure-payments1](https://github.com/Kount/kount-ris-python-sdk/wiki/images/secure-payments1.png)
   
-![secure-payments](images/secure-payments.png)
+
 
 #### Troubleshooting
  
