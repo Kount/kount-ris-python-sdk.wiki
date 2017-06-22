@@ -10,6 +10,7 @@ Welcome to kount's documentation!
    :maxdepth: 2
 
          README <README.rst>
+         Home <Home.rst>
          SDK Features <SDK-Features.rst>
          Requirements <Requirements.rst>
          Downloading_the_KountRISPythonSDK <Downloading_the_KountRISPythonSDK.rst>
