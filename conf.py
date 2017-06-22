@@ -18,7 +18,7 @@
 #
 import os
 import sys
-import kount
+#~ import kount
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../kount-ris-python-sdk.wiki')))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../resources')))
@@ -26,8 +26,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../r
 
 project = 'Sphinx'
 copyright = '2007-2017, Georg Brandl and the Sphinx team'
-version = kount.__version__
-release = version
+#~ version = kount.__version__
+#~ release = version
 show_authors = True
 # -- General configuration ------------------------------------------------
 
@@ -175,7 +175,7 @@ man_pages = [
 #  dir menu entry, description, category)
 texinfo_documents = [
     (master_doc, 'kount', u'kount Documentation',
-     author, 'kount', 'One line description of project.',
+     author, 'kount', 'Kount RIS SDK',
      'Miscellaneous'),
 ]
 
