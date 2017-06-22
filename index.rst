@@ -15,7 +15,7 @@ Welcome to kount's documentation!
          Requirements <Requirements.rst>
          Downloading_the_KountRISPythonSDK <Downloading_the_KountRISPythonSDK.rst>
          Making requests to the Kount RIS <Making-requests-to-the-Kount-RIS.rst>
-         Responce_description <Responce_description.rst>
+         Responce description <Responce_description.rst>
          SDK Integration & Unit Tests <SDK-Integration-&-Unit-Tests.rst>
          Connection troubleshooting <Connection-troubleshooting.rst>
          Advanced <Advanced.rst>
