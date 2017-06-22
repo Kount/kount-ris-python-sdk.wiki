@@ -16,7 +16,7 @@ warnings will be displayed in the response and if errors do occur the
 RIS response will be returned with a ``MODE = E`` /if
 inquiry.params["FRMT"] is not set/ or {"MODE": "E", "ERRO": "201"} /if
 inquiry.params["FRMT"] = "JSON"/. More information on warnings and
-errors can be found at the `Troubleshooting <https://github.com/Kount/kount-ris-python-sdk/wiki/Troubleshooting.rst>`__ section.
+errors can be found at the :ref:`Troubleshooting` section.
 
 Response.get\_errors() returns error list.
 

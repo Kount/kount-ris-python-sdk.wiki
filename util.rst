@@ -1,8 +1,6 @@
 kount\.util package
 =======================
 
-Submodules
-----------
 
 kount\.util\.address module
 -------------------------------
@@ -64,15 +62,4 @@ kount\.util\.xmlparser module
     :show-inheritance:
 
 
-Module contents
----------------
 
-.. automodule:: kount.util
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-.. automodule:: resources
-    :members:
-    :undoc-members:
-    :show-inheritance:

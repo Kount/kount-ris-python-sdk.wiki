@@ -1,3 +1,6 @@
+Request types and Parameters
+=====================================
+
 Here we discuss the request types supported by the Kount RIS Python SDK
 and mandatory/optional parameters.
 

@@ -1,4 +1,4 @@
-Requirements
+Requirements.txt
 ==============================
 
 In order to successfully integrate the Kount RIS Python SDK, the
@@ -11,4 +11,5 @@ with
 ``pip install - r requirements.txt``
 
 --------------
+
 

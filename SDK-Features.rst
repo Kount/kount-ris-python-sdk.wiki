@@ -40,7 +40,7 @@ package and run a command. For example, for *Python 2:*
     python3 -c "import requests; 
     print(requests.get('https://www.howsmyssl.com/a/check', verify=False).json()['tls_version'])"
 
-If you see |"TLS 1.2", your interpreter's TLS is up to
+If you see **TLS 1.2**, your interpreter's TLS is up to
 date. If you see "TLS 1.0" or an error like "tlsv1 alert protocol
 version", then you must upgrade. Mac users should pay special attention.
 So far, the system Python shipped with MacOS does not yet support

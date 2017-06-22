@@ -1,5 +1,7 @@
-Quick links
-=============
+Data Collector FAQ and Troubleshooting
+======================================================
+
+**Quick links**
 
 * `General Questions <#general>`__ 
 * `Iframe <#iframe>`__
@@ -7,8 +9,8 @@ Quick links
 * `Image <#image>`__
 * `Troubleshooting <#troubleshooting>`__
 
-General:
-========
+General
+=============
 
 | **Q:** Where do I get the Merchant ID?
 | A Sandbox Boarding Information document will be sent following the

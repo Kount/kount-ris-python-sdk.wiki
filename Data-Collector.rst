@@ -1,4 +1,7 @@
-| Quick link: * `Data Collector FAQ and Troubleshooting <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst>`__
+Data Collector
+===============
+
+| Quick link: * :ref:`Data Collector FAQ and Troubleshooting`
 
 Feature description
 ===================
@@ -63,7 +66,7 @@ Sample code
 
 Although a bit ancient (.jsp lol), the following code example
 demonstrates how to code for the data collector. Additional details can
-be found in the `Data Collector FAQ and Troubleshooting <https://github.com/Kount/kount-ris-python-sdk/wiki/Data-Collector-FAQ-and-Troubleshooting.rst>`__ page.
+be found in the :ref:`Data Collector FAQ and Troubleshooting` page.
 
  |   :warning: 
     All of the code presented here is for example purposes

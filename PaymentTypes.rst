@@ -1,4 +1,4 @@
-PaymentTypes
+Payment Types
 ==============================
 
 The Kount RIS Python SDK defines a group of objects representing various
