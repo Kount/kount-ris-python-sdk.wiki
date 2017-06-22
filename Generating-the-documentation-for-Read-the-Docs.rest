@@ -6,22 +6,22 @@ How to generate beautiful technical documentation
 
 Convert documentation written as plain text files into beautiful HTML documentation using a tool called Sphinx.
 
-#. Installing Sphinx
-#. follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
-#. `webhook-creation <http://docs.readthedocs.io/en/latest/webhooks.html#webhook-creation>`_
+#. Install with *pip*: 
+      #. Sphinx and 
+      #. sphinx.ext.autodoc 
 
-After this  within a few seconds your code will automatically be fetched from your public repository, and the documentation will be built. 
-Read the Docs will host multiple versions of Kount code in urls like:
- 
-#. http://kount-ris-sdk.readthedocs.io/
-#. http://kount-ris-sdk.readthedocs.io/en/latest/
+#. If you want to start from scratch, follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
+
+OR *use make, conf.py & rst files from this repository*:
+
+
 
 Generate the documentation locally and preview:
 -------------------------------------------------------------
 
-1. download this `repository <https://github.com/Kount/kount-ris-python-sdk/wiki/>`_
+ 1. download/ clone this `repository <https://github.com/Kount/kount-ris-python-sdk.wiki.git>`_
 
-2. generate the html doc:
+ 2. generate the html doc:
 
 ::
 
@@ -57,7 +57,14 @@ Generate the documentation locally and preview:
     Build finished. The HTML pages are in _build/html.
     
 
-The warnings are mostly because of the pylint requirements and better code readability. You can ignore them.
-If a new rst file is created, it must be included in some *toctree* - like the others in **index.rst**.
-Same for new modules. Other documentation related file is **conf.py** - theme, authors, etc.
+   The warnings are mostly because of the pylint requirements and better code readability. You can ignore them.
+   If a new rst file is created, it must be included in some *toctree* - like the others in **index.rst**.
+   Same for new modules. Other documentation related file is **conf.py** - theme, authors, etc.
 
+#. `webhook-creation <http://docs.readthedocs.io/en/latest/webhooks.html#webhook-creation>`_
+
+After this  within a few seconds your code will automatically be fetched from your public repository, and the documentation will be built. 
+Read the Docs will host *multiple versions* of Kount code & documentation in urls like:
+ 
+#. http://kount-ris-sdk.readthedocs.io/
+#. http://kount-ris-sdk.readthedocs.io/en/latest/
