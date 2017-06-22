@@ -15,7 +15,7 @@ Getting started
 
   #. `Creating request objects <Making-requests-to-the-Kount-RIS>`_
 
-  #. `Explanation of the request <Making-requests-to-the-Kount-RI>`_
+  #. `Explanation of the request <Making-requests-to-the-Kount-RIS>`_
 
 6. `Response description <Response_description>`_
 
