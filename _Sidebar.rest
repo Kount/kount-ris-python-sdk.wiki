@@ -46,4 +46,5 @@ Going deeper
 5. `List of supported payment types <PaymentTypes>`_
 6. `Troubleshooting <Troubleshooting>`_
 
+7. `Generating the documentation for Read the Docs <Generating-the-documentation-for-Read-the-Docs>`_
 
