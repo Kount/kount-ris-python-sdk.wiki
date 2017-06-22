@@ -43,7 +43,7 @@ Going deeper
 
 3. `Session-related Parameters <Session-related-Parameters>`_
 4. `Predictive Response <Predictive-response>`_
-5. `List of supported payment types <Payment-types>`_
+5. `List of supported payment types <PaymentTypes>`_
 6. `Troubleshooting <Troubleshooting>`_
 
 
