@@ -19,8 +19,12 @@ Read the Docs will host multiple versions of Kount code in urls like:
 Generate the documentation locally and preview:
 -------------------------------------------------------------
 
-#. download this repository
+1. download this `repository <https://github.com/Kount/kount-ris-python-sdk/wiki/>`_
+
+2. generate the html doc:
+
 ::
+
   ~/Kount/kount-ris-python-sdk.wiki&html clean
   Removing everything under '_build'...
   ~/Kount/kount-ris-python-sdk.wiki$ make html
@@ -32,7 +36,7 @@ Generate the documentation locally and preview:
   updating environment: 21 added, 0 changed, 0 removed
   The default fake salt set. Required actual one from Kount.  No module named local_settings                                                                                                                  
   reading sources... [100%] util                                                                                                                                                                              
-  ~Kount/kount-ris-python-sdk.wiki/Making-requests-to-the-Kount-RIS.rst:126: WARNING: Document may not end with a     transition.
+  ~Kount/kount-ris-python-sdk.wiki/Making-requests-to-the-Kount-RIS.rst:126: WARNING: Document may not end with a transition.
     ...
     looking for now-outdated files... none found
     pickling environment... done
@@ -50,10 +54,8 @@ Generate the documentation locally and preview:
     dumping search index in English (code: en) ... done
     dumping object inventory... done
     build succeeded, 34 warnings.
-
-Build finished. The HTML pages are in _build/html.
-~/Kount/kount-ris-python-sdk.wiki$ 
-```
+    Build finished. The HTML pages are in _build/html.
+    
 
 The warnings are mostly because of the pylint requirements and better code readability. You can ignore them.
 If a new rst file is created, it must be included in some *toctree* - like the others in **index.rst**.
