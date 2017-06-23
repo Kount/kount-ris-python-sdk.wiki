@@ -5,11 +5,9 @@ Getting started
 
 2. `SDK Features <SDK-Features>`_
 
-3. `Requirements <Requirements>`_
+3. `Downloading the Kount RIS Python SDK <Downloading_the_KountRISPythonSDK>`_
 
-4. `Downloading the Kount RIS Python SDK <Downloading_the_KountRISPythonSDK>`_
-
-5. `Making requests to the Kount RIS <Making-requests-to-the-Kount-RIS>`_
+4. `Making requests to the Kount RIS <Making-requests-to-the-Kount-RIS>`_
 
   #. `Configuration prerequisites and requirements <Making-requests-to-the-Kount-RIS>`_
 
@@ -17,11 +15,11 @@ Getting started
 
   #. `Explanation of the request <Making-requests-to-the-Kount-RIS>`_
 
-6. `Response description <Response_description>`_
+5. `Response description <Response_description>`_
 
-7. `SDK Integration SDK Integration & Unit Tests <SDK-Integration-&-Unit-Tests>`_
+6. `SDK Integration SDK Integration & Unit Tests <SDK-Integration-&-Unit-Tests>`_
 
-8. `Connection Troubleshooting <Connection-troubleshooting>`_
+7. `Connection Troubleshooting <Connection-troubleshooting>`_
 
 Going deeper
 =============
