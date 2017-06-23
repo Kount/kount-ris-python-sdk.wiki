@@ -13,12 +13,6 @@ Convert documentation written as plain text files into beautiful HTML documentat
 
 #. If you want to start from scratch, follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
 
-
-    #. follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
-
-
-
-
 OR *use make, conf.py & rst files from this repository*:
 
 
