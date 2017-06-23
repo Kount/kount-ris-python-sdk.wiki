@@ -69,3 +69,6 @@ The warnings are mostly because of not included files in the documentation. They
 If a new rst file is created, it must be included in some *toctree* - like the others in **index.rst**.
 Same for new modules. Other documentation related file is **conf.py** - theme, authors, etc.
 
+
+**NB - Always check for SALT configuration. It must be fake in the documentation.** 
+
