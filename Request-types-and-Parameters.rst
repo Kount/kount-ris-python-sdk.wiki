@@ -155,6 +155,3 @@ four data types available for user defined fields.
 
 Table: warning: UDF labels can be up to 28 characters in length. UDF
 labels cannot begin with a number.
-
---------------
-

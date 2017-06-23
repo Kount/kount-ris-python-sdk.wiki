@@ -1,4 +1,4 @@
-kount\.util package
+kount util
 =======================
 
 

@@ -1,4 +1,4 @@
-resources package
+kount resources
 =======================
 
 

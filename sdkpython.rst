@@ -1,17 +1,7 @@
 kount package
 =================
 
-Subpackages
------------
 
-.. toctree::
-
-    resources
-    tests
-
-
-Submodules
-----------
 
 kount\.client module
 ------------------------
@@ -56,26 +46,26 @@ kount\.ris\_validator module
     :show-inheritance:
 
 kount\.settings module
---------------------------
+--------------------------------
 
 .. automodule:: kount.settings
     :members:
     :undoc-members:
     :show-inheritance:
 
-kount\.util module
---------------------------
-
-.. automodule:: kount.util
-    :members:
-    :undoc-members:
-    :show-inheritance:
+.. literalinclude:: ../kount/settings.py
 
 
-Module contents
----------------
+Subpackages
+-----------
 
-.. automodule:: kount
-    :members:
-    :undoc-members:
-    :show-inheritance:
+.. toctree::
+    util
+    resources
+
+Tests
+-----------
+
+.. toctree::
+    tests
+

@@ -19,6 +19,3 @@ inquiry.params["FRMT"] = "JSON"/. More information on warnings and
 errors can be found at the :ref:`Troubleshooting` section.
 
 Response.get\_errors() returns error list.
-
---------------
-

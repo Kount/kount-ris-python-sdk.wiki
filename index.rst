@@ -9,10 +9,8 @@ Welcome to kount's documentation!
 .. toctree::
    :maxdepth: 2
 
-         README <README.rst>
          Home <Home.rst>
          SDK Features <SDK-Features.rst>
-         Requirements <Requirements.rst>
          Downloading_the_KountRISPythonSDK <Downloading_the_KountRISPythonSDK.rst>
          Making requests to the Kount RIS <Making-requests-to-the-Kount-RIS.rst>
          Responce description <Responce_description.rst>
@@ -26,10 +24,8 @@ Welcome to kount's documentation!
          Payment Types <PaymentTypes.rst>
          Session-related Parameters <Session-related-Parameters.rst>
          Troubleshooting <Troubleshooting.rst>
-         sdkpython <sdkpython.rst>
-         util <util.rst>
-         resources <resources.rst>
-         tests <tests.rst>
+         Kount sdk <sdkpython.rst>
+
 
 
 

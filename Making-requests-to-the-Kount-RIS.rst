@@ -122,5 +122,3 @@ following the numbered comments in code
     NewPayment(payment_type="PM42", payment_token=token, khashed=True) 
     Payment("PM42", token, False)
     Payment("PM42", token, True)
-
---------------

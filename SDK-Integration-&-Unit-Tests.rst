@@ -10,14 +10,9 @@ Integration tests
 3. test\_api\_kount.py
 4. json\_test.py - Example curl call:
 
-.. code-block:: none
+::
 
-   curl -k -H "X-Kount-Api-Key: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiI5OTk2NjYiLCJh
-   dWQiOiJLb3VudC4xIiwiaWF0IjoxNDk0NTM0Nzk5LCJzY3AiOnsia2EiOm51bGwsImtjIjpudWxsLCJ
-   hcGkiOmZhbHNlLCJyaXMiOnRydWV9fQ.eMmumYFpIF-d1up_mfxA5_VXBI41NSrNVe9CyhBUGck" -d 
-   "MODE=Q&LAST4=2514&PROD_ITEM[]=SG999999&PROD_DESC[]=3000+CANDLEPOWER+
-   PLASMA+FLASHLIGHT&S2NM=SdkTestShipToFirst+SdkShipToLast&PTOK=0007380568572514&
-   AUTH=A&IPAD=4.127.51.215&B2CI=Albuquerque&S2CC=US&SESS=088E9F4961354D4F90041988B8D5C66B&TOTL=123456&PROD_QUANT[]=2&B2CC=US&S2CI=Gnome&AVST=M&EMAL=curly.riscaller15%40kountqa.com&AVSZ=M&S2PC=99762&S2EM=sdkTestShipTo%40kountsdktestdomain.com&S2ST=AK&FRMT=JSON&VERS=0695&B2PC=87101&ORDR=088E9F496135&PROD_TYPE[]=SPORTING%5FGOODS&B2PN=555+867-5309&S2PN=208+777-1212&NAME=Goofy+Grumpus&MACK=Y&SITE=DEFAULT&PROD_PRICE[]=68990&UAGT=Mozilla%2F5.0+%28Macintosh%3B+Intel+Mac+OS+X+10%5F9%5F5%29+AppleWebKit%2F537.36+%28KHTML%2C+like+Gecko%29+Chrome%2F37.0.2062.124+Safari%2F537.36&CVVR=M&CASH=4444&B2ST=NM&ANID=&MERC=999666&CURR=USD&S2A1=567+West+S2A1+Court+North&B2A1=1234+North+B2A1+Tree+Lane+South&PTYP=CARD&UNIQ=088E9F4961354D4F9004" https://risk.beta.kount.net
+   curl -k -H "X-Kount-Api-Key: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiI5OTk2NjYiLCJhdWQiOiJLb3VudC4xIiwiaWF0IjoxNDk0NTM0Nzk5LCJzY3AiOnsia2EiOm51bGwsImtjIjpudWxsLCJhcGkiOmZhbHNlLCJyaXMiOnRydWV9fQ.eMmumYFpIF-d1up_mfxA5_VXBI41NSrNVe9CyhBUGck" -d "MODE=Q&LAST4=2514&PROD_ITEM[]=SG999999&PROD_DESC[]=3000+CANDLEPOWER+PLASMA+FLASHLIGHT&S2NM=SdkTestShipToFirst+SdkShipToLast&PTOK=0007380568572514&AUTH=A&IPAD=4.127.51.215&B2CI=Albuquerque&S2CC=US&SESS=088E9F4961354D4F90041988B8D5C66B&TOTL=123456&PROD_QUANT[]=2&B2CC=US&S2CI=Gnome&AVST=M&EMAL=curly.riscaller15%40kountqa.com&AVSZ=M&S2PC=99762&S2EM=sdkTestShipTo%40kountsdktestdomain.com&S2ST=AK&FRMT=JSON&VERS=0695&B2PC=87101&ORDR=088E9F496135&PROD_TYPE[]=SPORTING%5FGOODS&B2PN=555+867-5309&S2PN=208+777-1212&NAME=Goofy+Grumpus&MACK=Y&SITE=DEFAULT&PROD_PRICE[]=68990&UAGT=Mozilla%2F5.0+%28Macintosh%3B+Intel+Mac+OS+X+10%5F9%5F5%29+AppleWebKit%2F537.36+%28KHTML%2C+like+Gecko%29+Chrome%2F37.0.2062.124+Safari%2F537.36&CVVR=M&CASH=4444&B2ST=NM&ANID=&MERC=999666&CURR=USD&S2A1=567+West+S2A1+Court+North&B2A1=1234+North+B2A1+Tree+Lane+South&PTYP=CARD&UNIQ=088E9F4961354D4F9004" https://risk.beta.kount.net
 
 should result in this response:
 
@@ -49,7 +44,7 @@ following configuration data:
 * SALT phrase used in encrypting sensitive data.
 
 Setting SALT phrase
--------------------
+--------------------------------------
 
 In order to run the set of integration tests, it is required to
 correctly set the SALT phrase in **Khas class**. Feel free to set as a
@@ -73,7 +68,7 @@ will fail with
 
     ValueError: Configured SALT phrase is incorrect.
 
-They easily can be skipped because the \_@unittest.skipIf\_.
+They easily can be skipped because the \@unittest.skipIf\.
 
 ::
 
@@ -91,10 +86,9 @@ They easily can be skipped because the \_@unittest.skipIf\_.
         def test_token_valid(self):
             ...
 
-| Within the test suite /*tests/test\_basic\_connectivity.py*/, there's
-  a test class named ``TestBasicConnectivity``. Inside, there are two
-  test cases, expecting predefined results (check the [[Predictive
-  Response\|Predictive-Response]] section). This class can easily be
+| Within the test suite `test_basic_connectivity.py <https://github.com/Kount/kount-ris-python-sdk/blob/master/tests/test_basic_connectivity.py>`_, there's
+  a test class named `TestBasicConnectivity <https://github.com/Kount/kount-ris-python-sdk/blob/master/tests/test_basic_connectivity.py>`_. Inside, there are two
+  test cases, expecting predefined results (check the :ref:`Predictive Response` section). This class can easily be
   edited with your personal merchant data in order to test correct
   connectivity to the RIS server.
 | Fields that need to be modified are: 
@@ -105,7 +99,7 @@ They easily can be skipped because the \_@unittest.skipIf\_.
   * RAISE\_ERRORS # if True -  raise errors instead of logging with **logger.error**
 
 unit tests:
------------
+-------------------
 
 1. test\_address.py
 2. test\_payment.py
@@ -117,8 +111,7 @@ unit tests:
 8. test\_khash.py
 
 resources:
-----------
+--------------------------
 
-1. resources/validate.xml - Kount xml, used for request's validation
-2. resources/correct\_salt\_cryp.py - sha-256 of the correct salt, used
-   for validation
+1. `resources/validate.xml <https://github.com/Kount/kount-ris-python-sdk/tree/master/resources/validate.xml>`_ - Kount xml, used for request's validation
+2.  `resources/correct\_salt\_cryp.py  <https://github.com/Kount/kount-ris-python-sdk/tree/master/resources/correct\_salt\_cryp.py>`_- sha-256 of the correct salt, used for validation

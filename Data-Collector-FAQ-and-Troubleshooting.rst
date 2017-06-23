@@ -183,7 +183,7 @@ Troubleshooting
 | **Q:** Only part of the device data is collected, Javascript, Time
   Zone and other details seem to be missing?
 | The logo.gif server side script is calling the log.gif instead of the
-  logo.htm. See the "Server Side Code Examples" section.
+  logo.htm. See the :ref:`Data Collector` - Server Side Code section.
 
 | **Q:** Why do some of the items within the Extended Variables gadget
   not display or display as N/A?
