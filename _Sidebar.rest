@@ -40,7 +40,7 @@ Going deeper
     #. `Data Collector FAQ and Troubleshooting <Data-Collector-FAQ-and-Troubleshooting>`_
 
 3. `Session-related Parameters <Session-related-Parameters>`_
-4. `Predictive Response <Predictive-response>`_
+4. `Predictive Response <Predictive response>`_
 5. `List of supported payment types <PaymentTypes>`_
 6. `Troubleshooting <Troubleshooting>`_
 
