@@ -16,13 +16,13 @@ Convert documentation written as plain text files into beautiful HTML documentat
 OR *use make, conf.py & rst files from this repository*:
 
 2. Generate the documentation locally and preview:
--------------------------------------------------------------
 
-1. download this `repository <https://github.com/Kount/kount-ris-python-sdk.wiki.git/>`_
 
-2. generate the html doc:
+  #. download this `repository <https://github.com/Kount/kount-ris-python-sdk.wiki.git/>`_
 
-::
+  #. generate the html doc:
+
+  ::
 
     ~/Kount/kount-ris-python-sdk.wiki& make clean
     Removing everything under '_build'...
