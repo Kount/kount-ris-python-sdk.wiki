@@ -6,19 +6,17 @@ How to generate beautiful technical documentation
 
 Convert documentation written as plain text files into beautiful HTML documentation using a tool called Sphinx.
 
+#. Install with *pip*: 
+
+   #. Sphinx and 
+   #. sphinx.ext.autodoc 
+
 #. If you want to start from scratch, follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
 
-    #. Install with *pip*: 
-          #. Sphinx and 
-          #. sphinx.ext.autodoc 
-          #. follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
-          #. `webhook-creation <http://docs.readthedocs.io/en/latest/webhooks.html#webhook-creation>`_
 
-    After this  within a few seconds your code will automatically be fetched from your public repository, and the documentation will be built. 
-    Read the Docs will host multiple versions of Kount code in urls like:
-     
-    #. http://kount-ris-sdk.readthedocs.io/
-    #. http://kount-ris-sdk.readthedocs.io/en/latest/
+    #. follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
+
+
 
 
 OR *use make, conf.py & rst files from this repository*:
@@ -69,6 +67,15 @@ The warnings are mostly because of not included files in the documentation. They
 If a new rst file is created, it must be included in some *toctree* - like the others in **index.rst**.
 Same for new modules. Other documentation related file is **conf.py** - theme, authors, etc.
 
+Webhook
+-----------
+`Create the webhook. <http://docs.readthedocs.io/en/latest/webhooks.html#webhook-creation>`_
+
+After this  within a few seconds your code will automatically be fetched from your public repository, and the documentation will be built. 
+Read the Docs will host multiple versions of Kount code in urls like:
+     
+    #. http://kount-ris-sdk.readthedocs.io/
+    #. http://kount-ris-sdk.readthedocs.io/en/latest/
 
 **NB - Always check for SALT configuration. It must be fake in the documentation.** 
 
