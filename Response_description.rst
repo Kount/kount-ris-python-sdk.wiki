@@ -1,4 +1,4 @@
-Response description
+Responce description
 ===============================
 
 After a merchant has posted RIS information to Kount, a key-value pair

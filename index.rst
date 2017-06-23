@@ -13,7 +13,7 @@ Welcome to kount's documentation!
          SDK Features <SDK-Features.rst>
          Downloading_the_KountRISPythonSDK <Downloading_the_KountRISPythonSDK.rst>
          Making requests to the Kount RIS <Making-requests-to-the-Kount-RIS.rst>
-         Responce description <Responce_description.rst>
+         Response description <Response_description.rst>
          SDK Integration & Unit Tests <SDK-Integration-&-Unit-Tests.rst>
          Connection troubleshooting <Connection-troubleshooting.rst>
          Advanced <Advanced.rst>
