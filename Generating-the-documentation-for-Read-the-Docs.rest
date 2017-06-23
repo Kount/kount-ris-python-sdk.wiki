@@ -18,7 +18,7 @@ OR *use make, conf.py & rst files from this repository*:
 2. Generate the documentation locally and preview:
 
 
-  #. download this `repository <https://github.com/Kount/kount-ris-python-sdk.wiki.git/>`_
+  #. git clone https://github.com/Kount/kount-ris-python-sdk.wiki.git
 
   #. generate the html doc:
 
