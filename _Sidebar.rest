@@ -40,9 +40,8 @@ Going deeper
     #. `Data Collector FAQ and Troubleshooting <Data-Collector-FAQ-and-Troubleshooting>`_
 
 3. `Session-related Parameters <Session-related-Parameters>`_
-4. `Predictive Response <Predictive response>`_
-5. `List of supported payment types <PaymentTypes>`_
-6. `Troubleshooting <Troubleshooting>`_
+4. `List of supported payment types <PaymentTypes>`_
+5. `Troubleshooting <Troubleshooting>`_
 
-7. `Generating the documentation for Read the Docs <Generating-the-documentation-for-Read-the-Docs>`_
+6. `Generating the documentation for Read the Docs <Generating-the-documentation-for-Read-the-Docs>`_
 
