@@ -6,26 +6,25 @@ How to generate beautiful technical documentation
 
 Convert documentation written as plain text files into beautiful HTML documentation using a tool called Sphinx.
 
-#. Install with *pip*: 
+1. Install with *pip*: 
 
    #. Sphinx and 
-   #. sphinx.ext.autodoc 
+   #. sphinx_rtd_theme 
 
-#. If you want to start from scratch, follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
+2. If you want to start from scratch, follow the steps from `readthedocs <http://docs.readthedocs.io/en/latest/getting_started.html>`_
 
 OR *use make, conf.py & rst files from this repository*:
 
-
-Generate the documentation locally and preview:
+2. Generate the documentation locally and preview:
 -------------------------------------------------------------
 
-1. download this `repository <https://github.com/Kount/kount-ris-python-sdk/wiki/>`_
+1. download this `repository <https://github.com/Kount/kount-ris-python-sdk.wiki.git/>`_
 
 2. generate the html doc:
 
 ::
 
-    ~/Kount/kount-ris-python-sdk.wiki&html clean
+    ~/Kount/kount-ris-python-sdk.wiki& make clean
     Removing everything under '_build'...
     ~/Kount/kount-ris-python-sdk.wiki$ make html
     Running Sphinx v1.6.2
