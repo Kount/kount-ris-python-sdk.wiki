@@ -30,7 +30,7 @@ Going deeper
      #. `Mandatory Parameters <Request-types-and-Parameters>`_
      #. `Optional Parameters <Request-types-and-Parameters>`_
      #. `User-defined Fields <Request-types-and-Parameters>`_
-     #. `Predictive Response <Predictive Response>`_
+     #. `Predictive Response <PredictiveResponse>`_
  
 2. `Kount Data Collector <Data-Collector>`_
     #. `Description <Data-Collector>`_
