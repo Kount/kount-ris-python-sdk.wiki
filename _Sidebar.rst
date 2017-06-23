@@ -7,7 +7,7 @@ Getting started
 
 3. `Requirements <Requirements>`_
 
-4. `Downloading the Kount RIS Python SDK <Downloading-the-Kount-RIS-Python-SDK>`_
+4. `Downloading the Kount RIS Python SDK <Downloading_the_KountRISPythonSDK>`_
 
 5. `Making requests to the Kount RIS <Making-requests-to-the-Kount-RIS>`_
 
@@ -15,9 +15,9 @@ Getting started
 
   #. `Creating request objects <Making-requests-to-the-Kount-RIS>`_
 
-  #. `Explanation of the request <Making-requests-to-the-Kount-RI>`_
+  #. `Explanation of the request <Making-requests-to-the-Kount-RIS>`_
 
-6. `Response description <Response-description>`_
+6. `Response description <Response_description>`_
 
 7. `SDK Integration SDK Integration & Unit Tests <SDK-Integration-&-Unit-Tests>`_
 
@@ -43,7 +43,8 @@ Going deeper
 
 3. `Session-related Parameters <Session-related-Parameters>`_
 4. `Predictive Response <Predictive-response>`_
-5. `List of supported payment types <Payment-types>`_
+5. `List of supported payment types <PaymentTypes>`_
 6. `Troubleshooting <Troubleshooting>`_
 
+7. `Generating the documentation for Read the Docs <Generating-the-documentation-for-Read-the-Docs>`_
 
