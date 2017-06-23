@@ -47,9 +47,9 @@ Generate the documentation locally and preview:
     looking for now-outdated files... none found
     pickling environment... done
     checking consistency... /home/dani/Kount/kount-ris-python-sdk.wiki/Generating-the-documentation-for-Read-the-Docs.rst: WARNING: document isn't included in any toctree
-    /home/dani/Kount/kount-ris-python-sdk.wiki/README.rst: WARNING: document isn't included in any toctree
-    /home/dani/Kount/kount-ris-python-sdk.wiki/Requirements.rst: WARNING: document isn't included in any toctree
-    /home/dani/Kount/kount-ris-python-sdk.wiki/_Sidebar.rst: WARNING: document isn't included in any toctree
+    /home/user/Kount/kount-ris-python-sdk.wiki/README.rst: WARNING: document isn't included in any toctree
+    /home/user/Kount/kount-ris-python-sdk.wiki/Requirements.rst: WARNING: document isn't included in any toctree
+    /home/user/Kount/kount-ris-python-sdk.wiki/_Sidebar.rst: WARNING: document isn't included in any toctree
     done
     preparing documents... done
     writing output... [100%] util                                                                                                                                                                               
