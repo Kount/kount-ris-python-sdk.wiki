@@ -43,10 +43,10 @@ Generate the documentation locally and preview:
     building [html]: targets for 25 source files that are out of date
     updating environment: 25 added, 0 changed, 0 removed
     reading sources... [100%] util                                                                                                                                                                              
-    /home/dani/Kount/kount-ris-python-sdk.wiki/_Sidebar.rst:27: WARNING: Duplicate explicit target name: "predictive response".
+    /home/user/Kount/kount-ris-python-sdk.wiki/_Sidebar.rst:27: WARNING: Duplicate explicit target name: "predictive response".
     looking for now-outdated files... none found
     pickling environment... done
-    checking consistency... /home/dani/Kount/kount-ris-python-sdk.wiki/Generating-the-documentation-for-Read-the-Docs.rst: WARNING: document isn't included in any toctree
+    checking consistency... /home/user/Kount/kount-ris-python-sdk.wiki/Generating-the-documentation-for-Read-the-Docs.rst: WARNING: document isn't included in any toctree
     /home/user/Kount/kount-ris-python-sdk.wiki/README.rst: WARNING: document isn't included in any toctree
     /home/user/Kount/kount-ris-python-sdk.wiki/Requirements.rst: WARNING: document isn't included in any toctree
     /home/user/Kount/kount-ris-python-sdk.wiki/_Sidebar.rst: WARNING: document isn't included in any toctree
