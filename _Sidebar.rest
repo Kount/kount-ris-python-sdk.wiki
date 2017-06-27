@@ -44,4 +44,5 @@ Going deeper
 5. `Troubleshooting <Troubleshooting>`_
 
 6. `Generating the documentation for Read the Docs <Generating-the-documentation-for-Read-the-Docs>`_
+7. `Packaging-and-Distributing <Packaging-and-Distributing>`_
 
