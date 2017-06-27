@@ -4,7 +4,8 @@ Packaging and Distributing the Project
 To upload packages to PyPI you need to:
 
 
-1. Register with the site - :ref: https://pypi.python.org/.
+1. Register with the site -
+ :ref: https://pypi.python.org/.
 
 2. Fill in your test PyPI credentials in your **~/.pypirc file**. You should end up with something like this:
 
