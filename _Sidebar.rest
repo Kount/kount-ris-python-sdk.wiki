@@ -31,18 +31,20 @@ Going deeper
      #. `Optional Parameters <Request-types-and-Parameters>`_
      #. `User-defined Fields <Request-types-and-Parameters>`_
      #. `Predictive Response <PredictiveResponse>`_
- 
-2. `Kount Data Collector <Data-Collector>`_
+
+2. `Kount Access Data Collector <Kount-Access-Data-Collector>`_
+
+3. `Kount Data Collector <Data-Collector>`_
     #. `Description <Data-Collector>`_
     #. `Data Collector Requirements <Data-Collector>`_
     #. `Sample Code <Data-Collector#sample-code>`_
     #. `Phone Order Submissions <Data-Collector>`_
     #. `Data Collector FAQ and Troubleshooting <Data-Collector-FAQ-and-Troubleshooting>`_
 
-3. `Session-related Parameters <Session-related-Parameters>`_
-4. `List of supported payment types <PaymentTypes>`_
-5. `Troubleshooting <Troubleshooting>`_
+4. `Session-related Parameters <Session-related-Parameters>`_
+5. `List of supported payment types <PaymentTypes>`_
+6. `Troubleshooting <Troubleshooting>`_
 
-6. `Generating the documentation for Read the Docs <Generating-the-documentation-for-Read-the-Docs>`_
-7. `Packaging and Distributing <Packaging-and-Distributing>`_
+7. `Generating the documentation for Read the Docs <Generating-the-documentation-for-Read-the-Docs>`_
+8. `Packaging and Distributing <Packaging-and-Distributing>`_
 
