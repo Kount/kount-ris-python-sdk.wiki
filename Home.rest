@@ -6,6 +6,8 @@ Kount Python RIS SDK
 
 Contains the Kount Python SDK, tests, and build/package routines.
 
+.:information_source: :green_book: **Please find the latest documentation on** `readthedocs.io <http://kount-ris-sdk.readthedocs.io/>`_
+
 1. What is this repository for?
 
     Contains sources, tests, and resources for the Kount Python SDK
