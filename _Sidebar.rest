@@ -34,7 +34,7 @@ Going deeper
 
 2. `Kount Data Collector v2.0 <Kount-Access-Data-Collector>`_
 
-3. `Kount Data Collector <Data-Collector>`_
+3. `Kount Data Collector v1.0 <Data-Collector>`_
     #. `Description <Data-Collector>`_
     #. `Data Collector Requirements <Data-Collector>`_
     #. `Sample Code <Data-Collector#sample-code>`_
