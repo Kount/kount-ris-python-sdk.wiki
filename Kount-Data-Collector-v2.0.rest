@@ -4,13 +4,14 @@ Kount Access Data Collector
 Data Collector
 ~~~~~~~~~~~~~~
 
-The *Kount Access Data Collector* runs in the background at a sub second
-level while the user is logging into the website via a web clients or
-browser (see section below) or via a mobile app (**iOS or Android**).
-Here are the standard requirements for any Data Collection event.
+The *Kount Data Collector v2.0* runs in the background at a sub second
+level while users are logging into the website via a web client or
+browser (see section below), when the user visits a checkout page or 
+via a mobile app (**iOS or Android**). Here are the standard 
+requirements for any Data Collection event.
 
 :information_source:  
-  Access Inquiry Service is designed to be used in conjunction with the Data Collection process. The Data Collection process is passive and provides no information back to a merchant independent of the Access Inquiry Service.
+ The Data Collection process is passive and provides no information back to a merchant independent of the Access Inquiry Service or the RIS Service.
 
 
 Session ID Discussion
