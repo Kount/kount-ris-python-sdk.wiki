@@ -12,7 +12,7 @@ to the customer and sub second. The data collected is used in
 conjunction with the RIS data.
 
 Instructions below are Version 1.0 of the integration method.  It is
-recommended that Merchants use Data Collector v2.0 integration method
+recommended that Merchants use Data Collector v2.0 <Kount-Access-Data-Collector> integration method
 as it reduces complexity of integration and has less impact on the layout
 of the merchant's web pages.
 
