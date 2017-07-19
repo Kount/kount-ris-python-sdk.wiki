@@ -1,4 +1,4 @@
-Data Collector v1.0
+Kount Data Collector v1.0
 ===============
 
 | Quick link: * :ref:`Data Collector FAQ and Troubleshooting`
