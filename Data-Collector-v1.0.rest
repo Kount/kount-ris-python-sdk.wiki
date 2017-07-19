@@ -1,4 +1,4 @@
-Data Collector
+Data Collector v1.0
 ===============
 
 | Quick link: * :ref:`Data Collector FAQ and Troubleshooting`
@@ -11,12 +11,17 @@ device initiating the customer transaction. This process is transparent
 to the customer and sub second. The data collected is used in
 conjunction with the RIS data.
 
+Instructions below are Version 1.0 of the integration method.  It is
+recommended that Merchants use Data Collector v2.0 integration method
+as it reduces complexity of integration and has less impact on the layout
+of the merchant's web pages.
+
 
 .. figure:: images/data-collector.png
    :alt: data-collector
 
 
-The following sequence describes the Data Collector process: 
+The following sequence describes the Data Collector v1.0 process: 
 1. Customer browses to merchant order form page containing Data Collector code
 2. Customer browser automatically requests redirect on the Data Collector
 element
