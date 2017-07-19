@@ -32,7 +32,7 @@ Going deeper
      #. `User-defined Fields <Request-types-and-Parameters>`_
      #. `Predictive Response <PredictiveResponse>`_
 
-2. `Kount Data Collector v2.0 <Kount-Data-Collector-v2.0>`_
+2. `Kount Data Collector <Kount-Data-Collector>`_
 
 3. `Kount Data Collector v1.0 <Kount-Data-Collector-v1.0>`_
     #. `Description <Data-Collector>`_
