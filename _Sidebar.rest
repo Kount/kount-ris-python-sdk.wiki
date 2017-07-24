@@ -32,7 +32,7 @@ Going deeper
      #. `User-defined Fields <Request-types-and-Parameters>`_
      #. `Predictive Response <PredictiveResponse>`_
 
-   * [[ Kount Data Collector | Kount-Data-collector ]]
+2.      [[ Kount Data Collector | Kount-Data-collector ]]
       * [[ Data Collector| Kount-Data-collector#data-collector ]]
       * [[ Session Id | Kount-Data-collector#session-id-discussion ]]
       * [[ Web Clients or Browser | Kount-Data-collector#web-clients-or-browser ]]
