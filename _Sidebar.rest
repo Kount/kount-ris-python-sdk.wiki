@@ -33,9 +33,9 @@ Going deeper
      #. `Predictive Response <PredictiveResponse>`_
 
 2. `Kount Data Collector <Kount-Data-Collector>`_
-     #. `Data Collector <data-collector>`_
-     #. `Session Id <session-id>`_
-     #. `Web Clients or Browser <web-clients-or-browser>`_
+     #. `Data Collector <Data-Collector>`_
+     #. `Session Id <Session-ID-Discussion>`_
+     #. `Web Clients or Browser <Web-Clients-or-Browser>`_
      #. `Creating the Kaxsdc Class <creating-the-kaxsdc-class-responsible-for-triggering-data-collection>`_
      #. `Namespace & ka.ClientSDK <namespace--kaclientsdk-object>`_
      #. `Code Example <code-example>`_
