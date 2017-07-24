@@ -33,6 +33,14 @@ Going deeper
      #. `Predictive Response <PredictiveResponse>`_
 
 2. `Kount Data Collector <Kount-Data-Collector>`_
+      * [[ Data Collector| Kount-Data-collector#data-collector ]]
+      * [[ Session Id | Kount-Data-collector#session-id-discussion ]]
+      * [[ Web Clients or Browser | Kount-Data-collector#web-clients-or-browser ]]
+      * [[ Creating the Kaxsdc Class| Kount-Data-collector#creating-the-kaxsdc-class-responsible-for-triggering-data-collection ]]
+      * [[ Namespace & ka.ClientSDK| Kount-Data-collector#namespace--kaclientsdk-object ]]
+      * [[ Code Example| Kount-Data-collector#code-example ]]
+       * [[ SDK for Native Mobile Apps | Kount-Data-collector#sdk-for-native-mobile-apps-ios-and-android ]]
+      * [[ Data Collector FAQ and Troubleshooting | Data-Collector-FAQ-and-Troubleshooting ]]
 
 3. `Kount Data Collector v1.0 <Kount-Data-Collector-v1.0>`_
     #. `Description <Data-Collector>`_
