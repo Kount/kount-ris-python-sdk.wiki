@@ -9,11 +9,11 @@ Getting started
 
 4. `Making requests to the Kount RIS <Making-requests-to-the-Kount-RIS>`_
 
-  #. `Configuration prerequisites and requirements <Making-requests-to-the-Kount-RIS>`_
+  #. `Configuration prerequisites and requirements <Making-requests-to-the-Kount-RIS#configuration-prerequisites-and-requirements>`_
 
-  #. `Creating request objects <Making-requests-to-the-Kount-RIS>`_
+  #. `Creating request objects <Making-requests-to-the-Kount-RIS#creating-request-objects>`_
 
-  #. `Explanation of the request <Making-requests-to-the-Kount-RIS#Explanation of the request>`_
+  #. `Explanation of the request <Making-requests-to-the-Kount-RIS#explanation-of-the-request>`_
 
 5. `Response description <Response_description>`_
 
