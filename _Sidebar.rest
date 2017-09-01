@@ -15,7 +15,7 @@ Getting started
 
   #. `Explanation of the request <Making-requests-to-the-Kount-RIS>`_
 
-5. `Response description <Response_description.rst>`_
+5. `Response description <Response_description>`_
 
 6. `SDK Integration SDK Integration & Unit Tests <SDK-Integration-&-Unit-Tests>`_
 
