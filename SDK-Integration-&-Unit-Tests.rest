@@ -88,7 +88,7 @@ They easily can be skipped because the \@unittest.skipIf\.
 
 | Within the test suite `test_basic_connectivity.py <https://github.com/Kount/kount-ris-python-sdk/blob/master/tests/test_basic_connectivity.py>`_, there's
   a test class named `TestBasicConnectivity <https://github.com/Kount/kount-ris-python-sdk/blob/master/tests/test_basic_connectivity.py>`_. Inside, there are two
-  test cases, expecting predefined results (check the :ref:`Predictive Response` section). This class can easily be
+  test cases, expecting predefined results (check the `Predictive Response <https://github.com/Kount/kount-ris-python-sdk/wiki/PredictiveResponse>`__ section). This class can easily be
   edited with your personal merchant data in order to test correct
   connectivity to the RIS server.
 | Fields that need to be modified are: 
