@@ -209,11 +209,11 @@ with incorrect / missing configurationKey the integration tests will raise a **V
     ~/Kount$ coverage run -m unittest discover tests
     .....................................................................................
     ----------------------------------------------------------------------
-    Ran 85 tests in 67.346s
+    Ran 91 tests in 79.799s
     ~/Kount$ coverage report --omit=*/local/*,*/.local/*
 
 
-**TOTAL**  -  **91%**  
+**TOTAL**  -  **92%**  
 
 or generate **detailed html coverage** in folder ~htmlcov with:
 
