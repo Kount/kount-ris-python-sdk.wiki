@@ -6,7 +6,7 @@ will be returned with a ``MODE = E``.
 
 Here's a list of all used RIS warning and error codes.
 
-                        
+
 An important use of the RIS response is the ability to verify if the
 decision-making process was successful and view any warnings or errors
 that were made during the RIS post from the merchant. All warnings will
@@ -19,7 +19,7 @@ RIS Warning and Error Codes
 ===========================
 
 +---------------+-----------------------+--------------------------------------------------+
-| Responce Code | Warning/Error Label   | Response Code Description                        |
+| Response Code | Warning/Error Label   | Response Code Description                        |
 +===============+=======================+==================================================+
 | 201           | ``MISSING_VERS``      | Missing version of Kount, this is built into SDK |
 |               |                       | but must be supplied by merchant if not using    |
