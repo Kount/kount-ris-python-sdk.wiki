@@ -25,12 +25,12 @@ Going deeper
 =============
 
 1. `Advanced documentation <Advanced>`_
-     #. `Requests and their parameters <Request-types-and-Parameters>`_
-     #. `Request types <Request-types-and-Parameters>`_
-     #. `Mandatory Parameters <Request-types-and-Parameters>`_
-     #. `Optional Parameters <Request-types-and-Parameters>`_
-     #. `User-defined Fields <Request-types-and-Parameters>`_
-     #. `Predictive Response <PredictiveResponse>`_
+     #. `Requests and their parameters <Request-types-and-Parameters#Requests-and-their-parameters>`_
+     #. `Request types <Request-types-and-Parameters#Request_types>`_
+     #. `Mandatory Parameters <Request-types-and-Parameters#Mandatory-Parameters>`_
+     #. `Optional Parameters <Request-types-and-Parameters#Optional-Parameters>`_
+     #. `User-defined Fields <Request-types-and-Parameters#User-defined-Fields>`_
+     #. `Predictive Response <PredictiveResponse#Predictive-Response>`_
 
 2.  [[ Kount Data Collector | Kount-Data-collector ]]
       #. [[ Data Collector| Kount-Data-collector#data-collector ]]
