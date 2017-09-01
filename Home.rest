@@ -30,7 +30,7 @@ or
    2. Dependencies
         * requests
         
-         only for python 2.7.13, uncomment them in `requirements.txt <https://github.com/Kount/kount-ris-python-sdk/blob/master/requirements.txt>`_
+         only for python 2.7.13, uncomment the 2 rows bellow in `requirements.txt <https://github.com/Kount/kount-ris-python-sdk/blob/master/requirements.txt>`_
          
         * pathlib>=1.0.1
         * mom>=0.1.3 # base85
