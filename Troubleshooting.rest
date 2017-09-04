@@ -26,7 +26,7 @@ RIS Warning and Error Codes
 |               |                       | the SDK                                          |
 +---------------+-----------------------+--------------------------------------------------+
 | 202           | ``MISSING_MODE``      | The mode type for post is missing. Refer to the  |
-|               |                       | [Request types                                   |
+|               |                       |`Request types <Request-types-and-Parameters>`__  |
 +---------------+-----------------------+--------------------------------------------------+
 | 203           | ``MISSING_MERC``      | The six digit Merchant ID was not sent           |
 +---------------+-----------------------+--------------------------------------------------+
@@ -40,15 +40,15 @@ RIS Warning and Error Codes
 +---------------+-----------------------+--------------------------------------------------+
 | 221           | ``MISSING_EMAL``      | The email address was missing                    |
 +---------------+-----------------------+--------------------------------------------------+
-| 222           | ``MISSING_ANID``      | For ``MODE = P`` RIS inqueries the caller ID is  |
+| 222           | ``MISSING_ANID``      | For ``MODE = P`` RIS inquiries the caller ID is  |
 |               |                       | missing                                          |
 +---------------+-----------------------+--------------------------------------------------+
 | 223           | ``MISSING_SITE``      | The website identifier that was created in the   |
 |               |                       | Agent Web Console (``DEFAULT`` is the default    |
 |               |                       | website ID) is missing                           |
 +---------------+-----------------------+--------------------------------------------------+
-| 231           | ``MISSING_PTYP``      | The payment type is missing. Refer to the [RIS   |
-|               |                       | Payment Types                                    |
+| 231           | ``MISSING_PTYP``      | The payment type is missing. Refer to the        |
+|               |                       |`RIS Payment Types <PaymentTypes>`__              |                                    
 +---------------+-----------------------+--------------------------------------------------+
 | 232           | ``MISSING_CARD``      | The credit card information is missing           |
 +---------------+-----------------------+--------------------------------------------------+
@@ -102,7 +102,7 @@ RIS Warning and Error Codes
 | 321           | ``BAD_EMAL``          | The email address does not meet required format  |
 |               |                       | or is greater than 64 characters in length       |
 +---------------+-----------------------+--------------------------------------------------+
-| 322           | ``BAD_ANID``          | For ``MODE = P`` RIS inqueries the caller ID is  |
+| 322           | ``BAD_ANID``          | For ``MODE = P`` RIS inquiries the caller ID is  |
 |               |                       | malformed                                        |
 +---------------+-----------------------+--------------------------------------------------+
 | 323           | ``BAD_SITE``          | The website identifier that was created in the   |
@@ -114,7 +114,7 @@ RIS Warning and Error Codes
 |               |                       | are key value pairs, XML, JSON, YAML             |
 +---------------+-----------------------+--------------------------------------------------+
 | 331           | ``BAD_PTYP``          | The payment type is wrong. Refer to the          |
-|               |                       | [RIS Payment Types]                              |
+|               |                       | `RIS Payment Types <PaymentTypes>`__             |
 +---------------+-----------------------+--------------------------------------------------+
 | 332           | ``BAD_CARD``          | The credit card information is malformed or      |
 |               |                       | wrong, test cards do not work in the production  |
