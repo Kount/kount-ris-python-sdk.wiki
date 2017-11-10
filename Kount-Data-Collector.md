@@ -34,7 +34,7 @@ Below is an example where the Data Collector URL is denoted with `DATA_COLLECTOR
 ```
 > :information_source: The `script` tag will not affect the UI with its placement. The `logo.gif` is a 1x1 pixel transparent image served by Kount. This is preset image that is set by Kount within the Data Collection process.
 
-> :information_source: DATA_COLLECTOR can be found at sandbox02.kaxsdc.com for the test environment and prod01.kaxsdc.com for the Production environment.
+> :information_source: DATA_COLLECTOR can be found at tst.kaptcha.com for the test environment and ssl.kaptcha.com for the Production environment.
 
 ### Creating the kaxsdc Class (Responsible for Triggering Data Collection)
  
